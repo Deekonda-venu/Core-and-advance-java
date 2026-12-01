@@ -1,1 +1,1700 @@
+2.1 Primitive and Non-Primitive Data Types
+What is a data type?
+A data type defines the kind of value a variable can store, its permitted operations, and the range of values it 
+can represent.
 
+For example:
+int age = 24;
+double salary = 45000.50;
+char grade = 'A';
+boolean isAvailable = true;
+String name = "Venu";
+
+Here, int, double, char, boolean and String are data types.
+Classification of Java Data Types
+flowchart TD
+    A["Java Data Types"]
+    A --> B["Primitive Data Types"]
+    A --> C["Non-Primitive Data Types"]
+    B --> D["Integer Types"]
+    B --> E["Floating-Point Types"]
+    B --> F["char"]
+    B --> G["boolean"]
+    D --> H["byte, short, int, long"]
+    E --> I["float, double"]
+    C --> J["String, Arrays, Classes, Interfaces"]
+
+
+
+1. Primitive Data Types
+Primitive data types are fundamental data types predefined by the Java language. They represent simple values
+rather than objects.
+
+Java supports eight primitive data types.
+Data type	Size	Default field value	Range
+byte	8 bits	0	-128 to 127
+short	16 bits	0	-32,768 to 32,767
+int	32 bits	0	-2³¹ to 2³¹ − 1
+long	64 bits	0L	-2⁶³ to 2⁶³ − 1
+float	32 bits	0.0f	Approximately ±3.4 × 10³⁸
+double	64 bits	0.0d	Approximately ±1.8 × 10³⁰⁸
+char	16 bits	'\u0000'	0 to 65,535
+boolean	Not specified	false	true or false
+
+
+Note: Default values apply to instance variables, static variables and array elements. Local variables must
+be initialized before use.
+A. byte
+The byte data type is an 8-bit signed integer.
+byte age = 25;
+byte temperature = -10;
+
+Range:
+-128 to 127
+
+Incorrect:
+byte number = 128; // Compilation error
+
+Uses:
+- File processing
+- Network communication
+- Binary data
+- Byte arrays
+B. short
+The short data type is a 16-bit signed integer.
+short number = 25000;
+
+Range:
+-32768 to 32767
+
+It is useful when storing integer values within a limited range, especially in arrays or binary data formats.
+C. int
+The int data type is a 32-bit signed integer.
+
+It is the most commonly used integer data type in Java.
+int age = 24;
+int employeeId = 101;
+int totalOrders = 5000;
+
+Range:
+-2147483648 to 2147483647
+
+An integer literal is normally treated as an int unless it has an L or l suffix.
+D. long
+The long data type is a 64-bit signed integer.
+
+It is used when a value exceeds the range of int.
+long population = 1400000000L;
+long transactionId = 9876543210L;
+
+The uppercase L suffix is recommended because lowercase l can be confused with the digit 1.
+
+Incorrect:
+long number = 9876543210; // Compilation error
+
+Correct:
+long number = 9876543210L;
+
+Uses:
+- Large integer values
+- Database identifiers
+- Timestamps
+- Transaction identifiers
+E. float
+The float data type is a 32-bit single-precision floating-point type.
+
+It provides approximately 6–7 significant decimal digits of precision.
+float temperature = 36.5f;
+float percentage = 85.75f;
+
+Decimal literals are treated as double by default.
+
+Incorrect:
+float number = 10.5; // Compilation error
+
+Correct:
+float number = 10.5f;
+
+F. double
+The double data type is a 64-bit double-precision floating-point type.
+
+It provides approximately 15–16 significant decimal digits of precision.
+double distance = 12345.6789;
+double percentage = 95.123456;
+
+Feature	float	double
+Size	32 bits	64 bits
+Precision	Approximately 6–7 digits	Approximately 15–16 digits
+Literal suffix	f or F	d or D is optional
+Default decimal literal type	No	Yes
+
+
+Floating-point precision problem
+double result = 0.1 + 0.2;
+
+System.out.println(result);
+
+Output:
+0.30000000000000004
+
+Binary floating-point types cannot represent every decimal fraction exactly.
+
+For financial applications, such as the Payment Service in a restaurant ordering system, BigDecimal is generally 
+preferred for exact decimal calculations.
+import java.math.BigDecimal;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        BigDecimal a = new BigDecimal("0.1");
+        BigDecimal b = new BigDecimal("0.2");
+
+        System.out.println(a.add(b));
+    }
+}
+
+Output:
+0.3
+
+G. char
+The char data type represents a single UTF-16 code unit.
+
+It is an unsigned 16-bit integral type.
+char grade = 'A';
+char symbol = '@';
+char digit = '5';
+
+A character literal must be enclosed in single quotes.
+char letter = 'A'; // Valid
+char letter2 = "A"; // Invalid
+
+Java also supports Unicode escape sequences.
+char letter = '\u0041';
+
+System.out.println(letter);
+
+Output:
+A
+
+Because char is an integral type, it can participate in arithmetic operations.
+char letter = 'A';
+
+System.out.println((int) letter);
+
+Output:
+65
+
+Some Unicode characters, such as certain emojis, require two char values.
+H. boolean
+The boolean data type represents a logical value.
+
+It supports only two values:
+- true
+- false
+boolean isLoggedIn = true;
+boolean isPaymentCompleted = false;
+
+Example:
+boolean isAvailable = true;
+
+if (isAvailable) {
+    System.out.println("Agent is available");
+}
+
+Unlike some other programming languages, Java does not allow integers to be assigned directly to boolean variables.
+boolean status = 1; // Compilation error
+
+The Java language does not specify a fixed storage size for boolean.
+2. Non-Primitive Data Types
+Non-primitive data types are also known as reference types.
+
+A reference variable holds a reference to an object or the value null, rather than directly representing a primitive value.
+
+Examples include:
+- Strings
+- Arrays
+- Classes
+- Interfaces
+- Enums
+- Records
+- Wrapper classes
+String
+String name = "Venu";
+
+String is a predefined Java class, not a primitive data type.
+Array
+int[] numbers = {10, 20, 30, 40};
+
+An array is an object in Java, even if it contains primitive values.
+Class
+class Employee {
+
+    int id;
+    String name;
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee employee = new Employee();
+
+        employee.id = 101;
+        employee.name = "Venu";
+    }
+}
+
+Here:
+- Employee is a class.
+- new Employee() creates an object.
+- employee is a reference variable.
+Interface
+interface PaymentService {
+
+    void pay();
+}
+
+An interface defines a reference type that can refer to objects of implementing classes.
+Primitive vs Non-Primitive Data Types
+Feature	Primitive	Non-Primitive
+Represents	Simple values	References to objects
+Number of types	Eight	Many
+Examples	int, char, boolean	String, Integer, arrays
+Can be null	No	Yes
+Can call methods directly	No	Yes, on non-null references
+Default field value	Depends on type	null
+Size	Defined, except boolean storage size	Implementation and object dependent
+Generic type argument	Not supported directly	Supported
+
+
+Example:
+int number = 100;
+
+String name = "Venu";
+
+Integer value = 100;
+
+- number contains a primitive integer value.
+- name contains a reference to a String object.
+- value contains a reference to an Integer object.
+Memory Representation
+int number = 100;
+
+Employee employee = new Employee();
+
+flowchart LR
+    subgraph Frame["Method Stack Frame"]
+        A["number = 100"]
+        B["employee reference"]
+    end
+
+    subgraph Heap["Heap Memory"]
+        C["Employee Object"]
+    end
+
+    B --> C
+
+
+This represents the conceptual JVM memory model for local variables. Actual JVM optimizations may change how values are physically stored.
+
+Important: It is incorrect to say that all primitives are stored in stack memory. Primitive instance fields and primitive array elements can be part of objects in heap memory.
+2.2 Variables and Literals
+What is a variable?
+A variable is a named storage location that holds a value of a specified type.
+
+A variable's value can generally be changed during program execution unless restricted, for example, by final.
+Syntax
+dataType variableName = value;
+
+Example:
+int age = 24;
+
+Component	Description
+int	Data type
+age	Variable name
+=	Assignment operator
+24	Integer literal
+;	Statement terminator
+
+
+Declaration, Initialization and Assignment
+Declaration
+Declaring a variable with its data type and name.
+int age;
+
+Initialization
+Assigning a variable its initial value.
+int age = 24;
+
+Assignment
+Assigning a value to an existing variable.
+age = 25;
+
+Complete example:
+int age;   // Declaration
+
+age = 24;  // First assignment
+
+age = 25;  // Reassignment
+
+System.out.println(age);
+
+Output:
+25
+
+Multiple Variable Declaration
+int a = 10, b = 20, c = 30;
+
+This is equivalent to:
+int a = 10;
+int b = 20;
+int c = 30;
+
+Separate declarations are often more readable.
+Constants using final
+The final keyword prevents a variable from being reassigned after initialization.
+final int MAX_RETRIES = 5;
+
+Incorrect:
+MAX_RETRIES = 10; // Compilation error
+
+For constants shared across a class, we commonly use static final.
+static final double PI = 3.141592653589793;
+
+Important: final reference variables
+A final reference cannot be reassigned, but the object it references may still be mutable.
+final int[] numbers = {10, 20, 30};
+
+numbers[0] = 100; // Valid
+
+numbers = new int[]{40, 50}; // Invalid
+
+final does not automatically make an object immutable.
+What is a literal?
+A literal is a fixed value written directly in the source code.
+int age = 24;
+String name = "Venu";
+boolean status = true;
+
+Here, 24, "Venu" and true are literals.
+Types of Literals
+Literal type	Example
+Integer literal	100
+Floating-point literal	10.5
+Character literal	'A'
+String literal	"Java"
+Boolean literal	true
+Null literal	null
+
+
+1. Integer Literals
+Java supports four number systems for integer literals.
+Number system	Base	Prefix	Example	Decimal value
+Decimal	10	None	10	10
+Binary	2	0b	0b1010	10
+Octal	8	0	012	10
+Hexadecimal	16	0x	0xA	10
+
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int decimal = 10;
+        int binary = 0b1010;
+        int octal = 012;
+        int hexadecimal = 0xA;
+
+        System.out.println(decimal);
+        System.out.println(binary);
+        System.out.println(octal);
+        System.out.println(hexadecimal);
+    }
+}
+
+Output:
+10
+10
+10
+10
+
+Underscores in Numeric Literals
+Java allows underscores to improve readability.
+int salary = 1_00_000;
+long population = 1_400_000_000L;
+
+Underscores do not change the numeric value.
+
+Invalid examples:
+int a = _100;
+int b = 100_;
+double c = 10_.5;
+
+2. Floating-Point Literals
+float a = 10.5f;
+double b = 20.75;
+
+Scientific notation is also supported.
+double number = 1.5e3;
+
+System.out.println(number);
+
+Output:
+1500.0
+
+3. Character Literals
+char letter = 'A';
+char digit = '9';
+char symbol = '#';
+
+Character literals also support escape sequences.
+Escape sequence	Meaning
+\n	New line
+\t	Tab
+\r	Carriage return
+\b	Backspace
+\f	Form feed
+\\	Backslash
+\'	Single quote
+\"	Double quote
+
+
+Example:
+System.out.println("Hello\nJava");
+
+Output:
+Hello
+Java
+
+4. String Literals
+String name = "Venu";
+String language = "Java";
+
+String literals are enclosed in double quotes.
+5. Boolean Literals
+boolean isActive = true;
+boolean isDeleted = false;
+
+6. Null Literal
+The null literal represents the absence of an object reference.
+String name = null;
+
+Employee employee = null;
+
+It cannot be assigned to primitive variables.
+int number = null; // Compilation error
+
+Variable vs Literal vs Constant
+Variable	Literal	Constant variable
+Named storage location	Fixed value written in code	Named variable whose value cannot change and meets Java's constant-variable rules
+int age = 24;	24	final int MAX = 100;
+Can generally be reassigned	Not applicable	Cannot be reassigned
+
+
+2.3 Local, Instance and Static Variables
+Java commonly classifies variables according to where and how they are declared.
+flowchart TD
+    A["Java Variables"]
+    A --> B["Local Variables"]
+    A --> C["Instance Variables"]
+    A --> D["Static Variables"]
+    B --> E["Method or Block"]
+    C --> F["Individual Object"]
+    D --> G["Class"]
+
+1. Local Variables
+A local variable is a variable declared inside a method, constructor or block.
+public class Main {
+
+    public static void main(String[] args) {
+
+        int number = 100;
+
+        System.out.println(number);
+    }
+}
+Here, number is a local variable.
+Characteristics
+- Declared inside a method, constructor or block.
+- Accessible only within its defined scope.
+- Does not receive an automatic default value.
+- Must be definitely assigned before being read.
+- Cannot be declared using access modifiers such as public or private.
+- Cannot be declared static.
+Example:
+public void display() {
+
+    int number;
+
+    System.out.println(number);
+}
+Compilation error:
+variable number might not have been initialized
+Correct:
+public void display() {
+
+    int number = 100;
+
+    System.out.println(number);
+}
+2. Instance Variables
+An instance variable is a non-static field declared inside a class but outside methods, constructors and blocks.
+
+Each object has its own set of instance variables.
+class Employee {
+
+    int id;
+    String name;
+}
+Example:
+class Employee {
+
+    int id;
+    String name;
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee e1 = new Employee();
+
+        e1.id = 101;
+        e1.name = "Venu";
+
+        Employee e2 = new Employee();
+
+        e2.id = 102;
+        e2.name = "Rahul";
+
+        System.out.println(e1.name);
+        System.out.println(e2.name);
+    }
+}
+Output:
+Venu
+Rahul
+Object Memory Representation
+Both objects have independent values.
+flowchart TD
+    A["e1"]
+    B["e2"]
+
+    A --> C["Employee Object 1: id=101, name=Venu"]
+    B --> D["Employee Object 2: id=102, name=Rahul"]
+Characteristics
+- Belongs to an object.
+- Can use access modifiers.
+- Receives default values automatically.
+- Each object has its own copy.
+- Exists as part of the object.
+3. Static Variables
+A static variable, also known as a class variable, is declared using the static keyword.
+
+It belongs to the class rather than an individual object.
+class Employee {
+
+    int id;
+    String name;
+
+    static String company = "Cisco";
+}
+Example:
+class Employee {
+
+    int id;
+    String name;
+
+    static String company = "Cisco";
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee e1 = new Employee();
+        Employee e2 = new Employee();
+
+        e1.name = "Venu";
+        e2.name = "Rahul";
+
+        System.out.println(Employee.company);
+
+        Employee.company = "ABC Technologies";
+
+        System.out.println(Employee.company);
+    }
+}
+Output:
+Cisco
+ABC Technologies
+The static variable is shared across instances of that loaded class.
+flowchart TD
+    A["Employee Class"]
+    A --> B["Static company = Cisco"]
+    C["Employee Object 1"] --> B
+    D["Employee Object 2"] --> B
+    C --> E["id=101, name=Venu"]
+    D --> F["id=102, name=Rahul"]Real-Time Example: Object Counter
+class Employee {
+
+    static int count = 0;
+
+    Employee() {
+        count++;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee e1 = new Employee();
+        Employee e2 = new Employee();
+        Employee e3 = new Employee();
+
+        System.out.println(Employee.count);
+    }
+}
+Output:
+3
+Every time an object is created, the same static variable is incremented.
+Combined Example
+class Employee {
+
+    int employeeId = 101;             // Instance variable
+
+    static String company = "Cisco"; // Static variable
+
+    void display() {
+
+        int workingHours = 8;         // Local variable
+
+        System.out.println(employeeId);
+        System.out.println(company);
+        System.out.println(workingHours);
+    }
+}
+Local vs Instance vs Static Variables
+Feature	Local	Instance	Static
+Declaration	Method, constructor or block	Inside class, outside methods	Inside class using static
+Belongs to	Local execution scope	Object	Class
+Default value	No	Yes	Yes
+Copies	Per active execution or block	One per object	One per loaded class
+Access modifiers	Not supported	Supported	Supported
+Access	Within its scope	Through object or instance context	Preferably through class name
+Lifetime	Associated with block or method execution	Associated with object lifetime	Associated with loaded class lifetime
+Interview Question: Can a static method access instance variables directly?
+No. A static method does not have an implicit object reference.
+class Employee {
+
+    int id = 101;
+
+    static void display() {
+
+        System.out.println(id); // Compilation error
+    }
+}
+Correct:
+class Employee {
+
+    int id = 101;
+
+    static void display() {
+
+        Employee employee = new Employee();
+
+        System.out.println(employee.id);
+    }
+}
+2.4 Type Casting
+What is type casting?
+Type casting is the process of converting a value or reference from one data type to another compatible data type.
+int number = 100;
+
+double result = number;
+Java supports both primitive conversions and reference type casting.
+Primitive Type Casting
+There are two major categories:
+- Widening conversion
+- Narrowing conversion
+1. Widening Type Casting — Implicit
+Widening conversion converts a numeric value into a type with a wider supported range or representation.
+
+It is generally performed automatically by Java.
+flowchart TD
+    A["byte"] --> B["short"]
+    B --> C["int"]
+    H["char"] --> C
+    C --> D["long"]
+    D --> E["float"]
+    E --> F["double"]
+Example:
+public class Main {
+
+    public static void main(String[] args) {
+
+        int number = 100;
+
+        double result = number;
+
+        System.out.println(result);
+    }
+}
+Output:
+100.0
+Another example:
+byte a = 10;
+short b = a;
+int c = b;
+long d = c;
+float e = d;
+double f = e;
+No explicit cast is necessary.
+Can widening conversion cause precision loss?
+Yes. Certain conversions, such as int to float and long to double, can lose precision.
+int number = 16777217;
+
+float result = number;
+
+System.out.printf("%.0f%n", result);
+Output:
+16777216
+Therefore, widening does not always mean exact preservation of the original value.
+2. Narrowing Type Casting — Explicit
+Narrowing conversion converts a value into a type with a more limited representation.
+
+It generally requires explicit casting.
+Syntax
+targetType variable = (targetType) value;
+Example:
+double number = 99.99;
+
+int result = (int) number;
+
+System.out.println(result);
+Output:
+99
+The fractional part is discarded. Java does not round the value during this conversion.
+double number = -99.99;
+
+int result = (int) number;
+Result:
+-99
+Conversion truncates toward zero.
+Narrowing and Integer Overflow
+int number = 130;
+
+byte result = (byte) number;
+
+System.out.println(result);
+Output:
+-126
+A byte supports values from -128 to 127.
+
+During the narrowing conversion, only the lowest eight bits are retained.
+Original int	Converted byte
+127	127
+128	-128
+129	-127
+130	-126
+255	-1
+256	0
+Character and Integer Casting
+char letter = 'A';
+
+int number = letter;
+
+System.out.println(number);
+Output:
+65
+Reverse conversion:
+int number = 66;
+
+char letter = (char) number;
+
+System.out.println(letter);
+Output:
+B
+Can boolean be cast into int?
+No. Java does not support numeric conversions between boolean and numeric types.
+boolean status = true;
+
+int value = (int) status; // Compilation error
+An explicit logical mapping can be implemented using a conditional expression.
+int value = status ? 1 : 0;
+Special Case: Integer Constant Assignment
+byte number = 100;
+Although 100 is an int literal, Java allows this assignment because it is a compile-time constant within the range of byte.
+
+However:
+int value = 100;
+
+byte number = value; // Compilation error
+Correct:
+byte number = (byte) value;
+A suitable constant variable can also be assigned without an explicit cast:
+final int value = 100;
+
+byte number = value; // Valid
+Reference Type Casting
+Reference type casting is related to inheritance and polymorphism.
+
+It is classified into:
+- Upcasting
+- Downcasting
+A. Upcasting
+Converting a subclass reference into a superclass reference.
+
+It is generally implicit.
+class Animal {
+
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+Animal animal = new Dog();
+Here:
+- Reference type: Animal
+- Actual object type: Dog
+animal.sound();
+Output:
+Dog barks
+B. Downcasting
+Converting a superclass reference into a compatible subclass reference.
+
+It requires an explicit cast.
+Animal animal = new Dog();
+
+Dog dog = (Dog) animal;
+
+dog.sound();
+Incorrect downcasting:
+Animal animal = new Animal();
+
+Dog dog = (Dog) animal;
+Runtime exception:
+ClassCastException
+Safe Downcasting using instanceof
+Animal animal = new Dog();
+
+if (animal instanceof Dog) {
+
+    Dog dog = (Dog) animal;
+
+    dog.sound();
+}
+Modern Java also supports pattern matching:
+if (animal instanceof Dog dog) {
+
+    dog.sound();
+}
+Important: Reference casting does not change the actual object. It changes the type through which the object is referenced.
+Widening vs Narrowing
+Widening	Narrowing
+Generally automatic	Generally explicit
+int to long	long to int
+Can lose precision in certain conversions	Can lose magnitude or precision
+Cast usually not required	Cast generally required
+2.5 Type Promotion
+What is type promotion?
+Type promotion is the automatic conversion of smaller or different numeric types into an appropriate common numeric
+type during expression evaluation.
+
+It allows Java to perform arithmetic operations between compatible numeric operands.
+Example
+byte a = 10;
+byte b = 20;
+
+byte result = a + b;
+Compilation error:
+incompatible types: possible lossy conversion from int to byte
+Why?
+
+Although both variables are of type byte, Java promotes them to int before performing addition.
+
+Correct:
+byte a = 10;
+byte b = 20;
+
+int result = a + b;
+
+System.out.println(result);
+Output:
+30
+Alternatively:
+byte result = (byte) (a + b);
+However, an explicit cast can cause overflow if the result exceeds the range of byte.
+Binary Numeric Promotion Rules
+For ordinary binary numeric arithmetic operations:
+1. If either operand is double, the other is promoted to double.
+2. Otherwise, if either operand is float, the other is promoted to float.
+3. Otherwise, if either operand is long, the other is promoted to long.
+4. Otherwise, both operands are promoted to int.
+Operand 1	Operand 2	Result type
+byte	byte	int
+byte	short	int
+short	short	int
+char	char	int
+int	int	int
+int	long	long
+long	float	float
+float	double	double
+int	double	double
+Example 1: byte and short
+byte a = 10;
+short b = 20;
+
+int result = a + b;
+Both operands are promoted to int.
+Example 2: int and double
+int a = 10;
+double b = 20.5;
+
+double result = a + b;
+
+System.out.println(result);
+Output:
+30.5
+The int operand is promoted to double.
+Example 3: Character Arithmetic
+char a = 'A';
+char b = 'B';
+
+int result = a + b;
+
+System.out.println(result);
+Output:
+131
+Explanation:
+Character	Numeric value
+A	65
+B	66
+Result	131
+Both characters are promoted to int.
+Unary Numeric Promotion
+Unary numeric promotion applies to operations involving one numeric operand, including unary +, unary - and bitwise 
+complement ~.
+byte number = 10;
+
+int result = -number;
+
+System.out.println(result);
+Output:
+-10
+The byte is promoted to int.
+Compound Assignment and Type Promotion
+Consider:
+byte number = 10;
+
+number = number + 5; // Compilation error
+However:
+byte number = 10;
+
+number += 5; // Valid
+Why?
+
+Compound assignment performs an implicit conversion back to the variable's type.
+number += 5;
+Is approximately equivalent to:
+number = (byte) (number + 5);
+Compound assignment evaluates the left-hand operand only once.
+Overflow Example
+byte number = 127;
+
+number += 1;
+
+System.out.println(number);
+Output:
+-128
+Integer Division and Type Promotion
+int a = 5;
+int b = 2;
+
+double result = a / b;
+
+System.out.println(result);
+Output:
+2.0
+Why not 2.5?
+
+Both operands are integers, so integer division happens before the result is assigned to a double.
+
+Correct:
+double result = (double) a / b;
+
+System.out.println(result);
+Output:
+2.5
+Integer Overflow Before Widening
+int a = 1_000_000;
+int b = 1_000_000;
+
+long result = a * b;
+
+System.out.println(result);
+Output:
+-727379968
+The multiplication is performed using int arithmetic before assignment to long.
+
+Correct:
+long result = (long) a * b;
+
+System.out.println(result);
+Output:
+1000000000000
+Type Casting vs Type Promotion
+Type Casting	Type Promotion
+Conversion between compatible types	Automatic conversion during operations
+Can be explicit or implicit	Automatic
+May occur during assignment or expressions	Mainly occurs during expression evaluation
+int x = (int) 10.5;	int result = byteA + byteB;
+2.6 Variable Scope
+What is variable scope?
+Variable scope defines the region of a program in which a variable can be referenced by its simple name.
+
+Scope determines the visibility of a variable.
+Types of Variable Scope
+- Class and member scope
+- Method scope
+- Block scope
+- Loop scope
+- Parameter scope
+1. Class and Member Scope
+Fields declared inside a class are accessible within the class, subject to static-context rules and shadowing.
+class Employee {
+
+    int id = 101;
+
+    void display() {
+
+        System.out.println(id);
+    }
+
+    void update() {
+
+        id = 102;
+    }
+}
+The instance field id can be accessed from both instance methods.
+
+Access from outside the class also depends on access modifiers.
+2. Method Scope
+A local variable declared inside a method cannot be accessed outside that method.
+class Example {
+
+    void methodOne() {
+
+        int number = 100;
+
+        System.out.println(number);
+    }
+
+    void methodTwo() {
+
+        System.out.println(number); // Compilation error
+    }
+}
+3. Block Scope
+A variable declared inside a block is accessible only within that block, starting from its declaration.
+public class Main {
+
+    public static void main(String[] args) {
+
+        if (true) {
+
+            int number = 100;
+
+            System.out.println(number);
+        }
+
+        System.out.println(number); // Compilation error
+    }
+}
+The variable number is not accessible outside the if block.
+4. Loop Scope
+A variable declared in a for loop initializer is accessible within the loop but not after it.
+for (int i = 0; i < 5; i++) {
+
+    System.out.println(i);
+}
+
+System.out.println(i); // Compilation error
+To access it after the loop, declare it outside.
+int i;
+
+for (i = 0; i < 5; i++) {
+
+    System.out.println(i);
+}
+
+System.out.println(i);
+Final value:
+5
+5. Parameter Scope
+Method parameters are accessible within the method body.
+public void display(String name) {
+
+    System.out.println(name);
+}
+Here, name is a method parameter.
+Variable Shadowing
+Variable shadowing occurs when a declaration with the same name hides another variable or field within a particular scope.
+class Employee {
+
+    int salary = 50000;
+
+    void display() {
+
+        int salary = 30000;
+
+        System.out.println(salary);
+        System.out.println(this.salary);
+    }
+}
+Output:
+30000
+50000
+Expression	Refers to
+salary	Local variable
+this.salary	Instance variable
+Constructor Example
+class Employee {
+
+    String name;
+    int id;
+
+    Employee(String name, int id) {
+
+        this.name = name;
+
+        this.id = id;
+    }
+}
+Here:
+- this.name refers to the instance variable.
+- name refers to the constructor parameter.
+- this.id refers to the instance variable.
+- id refers to the constructor parameter.
+This pattern is frequently used in Spring Boot model, DTO and service classes.
+Can we declare the same local variable twice?
+void display() {
+
+    int number = 10;
+
+    if (true) {
+
+        int number = 20; // Compilation error
+    }
+}
+Java does not allow another local variable with the same name in an overlapping local scope like this.
+
+However, separate non-overlapping blocks can have variables with the same name.
+{
+    int number = 10;
+}
+
+{
+    int number = 20;
+}
+Scope vs Lifetime
+Scope	Lifetime
+Determines where a variable can be accessed	Determines how long its storage or association exists
+Related to source-code visibility	Related to runtime execution
+A local variable is visible within its scope	Its runtime storage is associated with the method or block execution
+An instance field can be accessed according to class rules	It exists as part of the object
+2.7 Wrapper Classes
+What is a wrapper class?
+A wrapper class is a predefined Java class that represents a value of a corresponding primitive data type as an object.
+
+For every primitive data type, Java provides a corresponding wrapper class.
+Primitive and Wrapper Class Mapping
+Primitive	Wrapper class
+byte	Byte
+short	Short
+int	Integer
+long	Long
+float	Float
+double	Double
+char	Character
+boolean	Boolean
+All these wrapper classes are available in the java.lang package.
+
+No explicit import is required.
+Why do we need wrapper classes?
+Primitive values are not objects.
+
+However, many Java APIs require reference types.
+
+Wrapper classes are useful for:
+- Collections Framework
+- Generics
+- Representing nullable values
+- Primitive-to-string conversion
+- String-to-number conversion
+- Utility methods
+- Frameworks and object-oriented APIs
+Example 1: Using Collections
+Invalid:
+ArrayList<int> numbers = new ArrayList<>();
+Correct:
+ArrayList<Integer> numbers = new ArrayList<>();
+Complete example:
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+
+        System.out.println(numbers);
+    }
+}
+Output:
+[10, 20, 30]
+Java generics require reference types, so Integer is used instead of int.
+
+The same applies to a HashMap.
+HashMap<Integer, Integer> frequency = new HashMap<>();
+This is particularly useful when solving DSA frequency-counting problems.
+Example 2: Representing Null Values
+int number = null; // Invalid
+
+Integer number = null; // Valid
+In backend development, wrapper classes are useful when distinguishing between an actual value and an absent value.
+class Customer {
+
+    Integer customerId;
+    Integer age;
+}
+An age of 0 and an age of null can have different meanings.
+Wrapper Class Methods
+Integer.parseInt()
+Converts a String into a primitive int.
+String value = "100";
+
+int number = Integer.parseInt(value);
+
+System.out.println(number + 50);
+Output:
+150
+Integer.valueOf()
+Converts a String or an int into an Integer object reference.
+Integer number = Integer.valueOf("100");
+Integer.toString()
+Converts an integer into a String.
+int number = 100;
+
+String value = Integer.toString(number);
+Integer.compare()
+Compares two integer values.
+System.out.println(Integer.compare(10, 20));
+System.out.println(Integer.compare(20, 10));
+System.out.println(Integer.compare(10, 10));
+Output:
+-1
+1
+0
+Integer.MAX_VALUE and MIN_VALUE
+System.out.println(Integer.MAX_VALUE);
+
+System.out.println(Integer.MIN_VALUE);
+Output:
+2147483647
+-2147483648
+Other Wrapper Class Methods
+Method	Purpose
+Integer.parseInt("100")	Converts String to int
+Long.parseLong("100")	Converts String to long
+Double.parseDouble("10.5")	Converts String to double
+Float.parseFloat("10.5")	Converts String to float
+Boolean.parseBoolean("true")	Converts String to boolean
+Character.isDigit('5')	Checks whether a character is a digit
+Character.isLetter('A')	Checks whether a character is a letter
+Character.toUpperCase('a')	Converts a character to uppercase
+parseInt() vs valueOf()
+int a = Integer.parseInt("100");
+
+Integer b = Integer.valueOf("100");
+parseInt()	valueOf()
+Returns primitive int	Returns Integer object reference
+Cannot return null	Returns a non-null Integer for valid input
+Useful for primitive arithmetic	Useful when an object is required
+Invalid input can throw NumberFormatException	Invalid input can throw NumberFormatException
+Invalid String Conversion
+int number = Integer.parseInt("Java");
+Runtime exception:
+NumberFormatException
+Handle it using exception handling:
+try {
+
+    int number = Integer.parseInt("Java");
+
+} catch (NumberFormatException e) {
+
+    System.out.println("Invalid number");
+}
+Wrapper Classes Are Immutable
+Once a wrapper object is created, the value represented by that object cannot be modified.
+Integer a = 100;
+
+a = 200;
+This does not modify the original Integer object. The variable a is reassigned to another Integer object reference.
+Primitive vs Wrapper Class
+Primitive	Wrapper
+int	Integer
+Represents a primitive value	Represents a value as an object
+Cannot contain null	Can contain null
+Does not provide instance methods	Provides instance and static methods
+Generally less memory overhead	May introduce object and reference overhead
+Cannot be used directly as a generic type	Can be used as a generic type
+Best practice: Use primitives when object semantics are unnecessary. Use wrapper classes when you need collections, 
+generics, nullable values or object-oriented APIs.
+2.8 Autoboxing and Unboxing
+Autoboxing and unboxing were introduced in Java 5 to simplify conversions between primitive values and their 
+corresponding wrapper types.
+1. Boxing
+Boxing is the conversion of a primitive value into its corresponding wrapper type.
+
+Manual boxing:
+int number = 100;
+
+Integer object = Integer.valueOf(number);
+Older Java code may use wrapper constructors such as:
+Integer object = new Integer(100);
+Wrapper constructors are deprecated for removal. Prefer valueOf() or autoboxing.
+2. Autoboxing
+Autoboxing is the automatic conversion of a primitive value into its corresponding wrapper type by the Java compiler.
+int number = 100;
+
+Integer object = number;
+The compiler performs a conversion conceptually equivalent to:
+Integer object = Integer.valueOf(number);
+3. Unboxing
+Unboxing is the conversion of a wrapper object into its corresponding primitive value.
+
+Manual unboxing:
+Integer object = 100;
+
+int number = object.intValue();
+Automatic unboxing:
+Integer object = 100;
+
+int number = object;
+The compiler performs a conversion conceptually equivalent to:
+int number = object.intValue();
+Autoboxing and Unboxing Flow
+flowchart LR
+    A["Primitive int"]
+    B["Wrapper Integer"]
+
+    A -->|"Autoboxing: valueOf()"| B
+    B -->|"Unboxing: intValue()"| A
+Examples for All Primitive Types
+Byte a = 10;
+Short b = 20;
+Integer c = 100;
+Long d = 1000L;
+Float e = 10.5f;
+Double f = 20.75;
+Character g = 'A';
+Boolean h = true;
+All these assignments demonstrate boxing conversions, with constant narrowing where applicable.
+Autoboxing and Unboxing in Collections
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+        numbers.add(100); // Autoboxing
+
+        int value = numbers.get(0); // Unboxing
+
+        System.out.println(value);
+    }
+}
+Conceptually equivalent to:
+numbers.add(Integer.valueOf(100));
+
+int value = numbers.get(0).intValue();
+Real-Time DSA Example: Frequency Count
+import java.util.HashMap;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] numbers = {1, 2, 2, 3, 3, 3};
+
+        HashMap<Integer, Integer> frequency = new HashMap<>();
+
+        for (int number : numbers) {
+
+            frequency.put(
+                number,
+                frequency.getOrDefault(number, 0) + 1
+            );
+        }
+
+        System.out.println(frequency);
+    }
+}
+Example output:
+{1=1, 2=2, 3=3}
+Autoboxing and unboxing occur when:
+- The primitive number is converted into an Integer key.
+- The retrieved Integer frequency is unboxed for addition.
+- The calculated primitive result is boxed into an Integer value.
+Unboxing and NullPointerException
+One of the most important problems with automatic unboxing is handling null.
+Integer number = null;
+
+int value = number;
+Runtime exception:
+NullPointerException
+Why?
+
+The compiler effectively attempts:
+int value = number.intValue();
+Since number is null, the method cannot be invoked.
+
+Safe approach:
+Integer number = null;
+
+int value = number != null ? number : 0;
+
+System.out.println(value);
+Output:
+0
+Integer Cache — Important Interview Concept
+Java caches certain frequently used wrapper values to avoid unnecessary object creation.
+
+For Integer.valueOf(), Java guarantees caching for values from -128 to 127. Implementations may cache additional values.
+Example 1
+Integer a = 100;
+Integer b = 100;
+
+System.out.println(a == b);
+Output:
+true
+Both variables refer to the same cached Integer object.
+Example 2
+Integer a = 200;
+Integer b = 200;
+
+System.out.println(a == b);
+Typical output:
+false
+Values outside the guaranteed cache range may refer to different objects. An implementation with an extended cache 
+may produce true.
+Integer Object Comparison
+Integer a = 200;
+Integer b = 200;
+
+System.out.println(a == b);
+System.out.println(a.equals(b));
+Typical output:
+false
+true
+Difference Between == and equals()
+==	equals()
+Compares primitive values when operands are primitives	Method used for logical equality
+Compares object identity when both operands are references	Wrapper classes compare represented values and compatible wrapper types
+Can trigger unboxing when comparing a wrapper with a primitive	Does not perform primitive-style numeric promotion
+Example:
+Integer a = 100;
+int b = 100;
+
+System.out.println(a == b);
+Output:
+true
+Here, the Integer object is unboxed before the numeric comparison.
+Comparing Different Wrapper Types
+Integer a = 100;
+Long b = 100L;
+
+System.out.println(a.equals(b));
+Output:
+false
+Integer.equals() requires the other object to be an Integer representing the same value.
+Performance Considerations
+Unnecessary boxing and unboxing can introduce overhead.
+Long sum = 0L;
+
+for (long i = 0; i < 1000000; i++) {
+
+    sum += i;
+}
+Each iteration involves unboxing and boxing conversions.
+
+A better approach for simple arithmetic is:
+long sum = 0L;
+
+for (long i = 0; i < 1000000; i++) {
+
+    sum += i;
+}
+This avoids unnecessary wrapper conversions.
+Autoboxing vs Unboxing
+Autoboxing	Unboxing
+Primitive to wrapper	Wrapper to primitive
+int → Integer	Integer → int
+Conceptually uses valueOf()	Conceptually uses methods such as intValue()
+Useful when storing values in collections	Useful when performing primitive arithmetic
+May introduce object overhead	Can throw NullPointerException for null references
+Chapter 2 — Important Interview Questions
+No.	Question
+1	What is a data type in Java?
+2	What are the eight primitive data types?
+3	What is the difference between primitive and non-primitive data types?
+4	Why is String not a primitive data type?
+5	Is an array a primitive or reference type?
+6	What is the difference between float and double?
+7	Why do we use the L suffix in long literals?
+8	Why do we use the f suffix in float literals?
+9	What is a variable?
+10	What is the difference between a variable and a literal?
+11	What is the difference between declaration and initialization?
+12	What is the purpose of the final keyword?
+13	What are local, instance and static variables?
+14	Why don't local variables receive default values?
+15	Can a local variable be static?
+16	Can a static method directly access instance variables?
+17	What is type casting?
+18	What is widening conversion?
+19	What is narrowing conversion?
+20	What is the difference between upcasting and downcasting?
+21	What causes ClassCastException?
+22	What is type promotion in Java?
+23	Why does adding two byte variables produce an int?
+24	Why does byte a = 10; a += 1; compile?
+25	What is variable scope?
+26	What is variable shadowing?
+27	What is the difference between scope and lifetime?
+28	What are wrapper classes?
+29	Why do Java collections require wrapper classes for primitive values?
+30	Are wrapper classes immutable?
+31	What is the difference between parseInt() and valueOf()?
+32	What is autoboxing?
+33	What is unboxing?
+34	What happens when a null Integer is unboxed?
+35	What is the Integer cache?
+36	What is the difference between == and equals()?
+37	Can widening conversion cause precision loss?
+38	Can we cast boolean to int?
+39	Are all primitive values stored in stack memory?
+40	Why is BigDecimal preferred for financial calculations?
+Chapter 2 — Coding Interview Questions
+Try predicting the output before checking the answers.
+Question 1
+byte a = 10;
+byte b = 20;
+
+System.out.println(a + b);
+Answer: 30 — both operands are promoted to int.
+Question 2
+int a = 130;
+
+System.out.println((byte) a);
+Answer: -126
+Question 3
+System.out.println('A' + 1);
+Answer: 66
+Question 4
+double result = 5 / 2;
+
+System.out.println(result);
+Answer: 2.0
+Question 5
+double result = 5.0 / 2;
+
+System.out.println(result);
+Answer: 2.5
+Question 6
+Integer a = 127;
+Integer b = 127;
+
+System.out.println(a == b);
+Answer: true
+Question 7
+Integer a = 200;
+Integer b = 200;
+
+System.out.println(a.equals(b));
+Answer: true
+Question 8
+Integer a = null;
+
+int b = a;
+
+System.out.println(b);
+Answer: NullPointerException
+Question 9
+byte a = 127;
+
+a++;
+
+System.out.println(a);
+Answer: -128
+Question 10
+System.out.println("Java" + 10 + 20);
+
+System.out.println(10 + 20 + "Java");
+Answer:
+Java1020
+30Java
+String concatenation and addition are evaluated according to operand types and left-to-right grouping for these expressions.
+Chapter 2 — Practical Exercises
+1. Declare and print all eight primitive data types.
+2. Demonstrate the default values of instance variables.
+3. Create an Employee class using local, instance and static variables.
+4. Count the number of objects created using a static variable.
+5. Demonstrate widening and narrowing conversions.
+6. Convert a character into its numeric value.
+7. Demonstrate integer overflow and type promotion.
+8. Demonstrate variable shadowing using this.
+9. Convert a String into an integer using parseInt().
+10. Demonstrate autoboxing and unboxing using an ArrayList.
+11. Demonstrate Integer caching.
+12. Handle a null wrapper object before unboxing.
+13. Count the frequency of array elements using HashMap<Integer, Integer>.
+14. Perform financial calculations using BigDecimal.
+15. Calculate the average of two integers without losing the fractional part.
+Chapter 2 — Learning Checklist
+- [ ] 2.1 Primitive and non-primitive data types
+- [ ] 2.2 Variables and literals
+- [ ] 2.3 Local, instance and static variables
+- [ ] 2.4 Type casting
+- [ ] 2.5 Type promotion
+- [ ] 2.6 Variable scope
+- [ ] 2.7 Wrapper classes
+- [ ] 2.8 Autoboxing and unboxing
+- [ ] Interview questions
+- [ ] Coding questions
+- [ ] Practical exercises
+Overall Core Java Progress
+Assuming you have completed Chapters 1 and 2:
+Metric	Progress
+Chapters completed	2 / 21
+Topics completed	17 / 224
+Chapters remaining	19
+Topics remaining	207
+Chapter completion percentage	9.52%
+Topic completion percentage	7.59%
