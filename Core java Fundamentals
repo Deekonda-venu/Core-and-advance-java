@@ -279,46 +279,809 @@ If the object has no other reachable references, it becomes eligible for garbage
 This does not mean the object will be removed immediately.
 
 
+JDK, JRE and JVM
+These are three fundamental components of the Java ecosystem.
+Component	Full form	Purpose
+JDK	Java Development Kit	Develop, compile and run Java applications
+JRE	Java Runtime Environment	Provide the environment required to run Java applications
+JVM	Java Virtual Machine	Execute Java bytecode
+
+
+Relationship between JDK, JRE and JVM
+flowchart TD
+    JDK["JDK - Development Kit"]
+    Tools["Development Tools"]
+    JRE["Runtime Environment"]
+    Compiler["Java Compiler - javac"]
+    JVM["Java Virtual Machine"]
+    Libraries["Runtime Libraries"]
+
+    JDK --> Tools
+    JDK --> JRE
+    Tools --> Compiler
+    JRE --> JVM
+    JRE --> Libraries
+
+
+JDK — Java Development Kit
+The JDK provides the tools necessary for developing, compiling, debugging and running Java applications.
+Important JDK tools
+Tool	Purpose
+javac	Compiles Java source code
+java	Launches Java applications
+javadoc	Generates Java documentation
+jar	Creates and manages JAR files
+javap	Displays compiled class information
+jdb	Debugs Java applications
+jshell	Executes Java expressions interactively
+jlink	Creates customized runtime images
+jstack	Displays Java thread stack traces
+jconsole	Monitors Java applications
+
+
+JRE — Java Runtime Environment
+The JRE represents the environment required to run Java applications.
+
+It includes:
+- JVM
+- Java class libraries
+- Runtime supporting components
+The traditional standalone JRE does not include the complete set of development tools, such as javac.
+
+Modern Java distributions commonly provide a JDK containing the runtime components rather than requiring users to
+install a separate JRE.
+
+JVM — Java Virtual Machine
+The JVM is an abstract computing machine implemented in software that executes Java bytecode.
+Responsibilities of the JVM
+- Loading classes
+- Verifying bytecode
+- Allocating memory
+- Executing bytecode
+- Managing threads
+- Performing garbage collection
+- Managing runtime exceptions
+- Optimizing code through JIT compilation
+Is JVM platform independent?
+No. JVM implementations are platform dependent.
+
+Different operating systems and CPU architectures require compatible JVM implementations.
+Component	Platform dependency
+Java source code	Generally platform independent
+Java bytecode	Platform independent
+JVM implementation	Platform dependent
+JDK distribution	Platform dependent
+JRE distribution	Platform dependent
+
+
+JDK vs JRE vs JVM
+Feature	JDK	JRE	JVM
+Develop Java programs	Yes	No	No
+Compile Java source code	Yes	No	No
+Run Java applications	Yes	Yes	Executes bytecode
+Contains compiler	Yes	No	No
+Contains runtime libraries	Yes	Yes	Not by itself
+Manages memory	Through JVM	Through JVM	Yes
+
+
+Interview answer:
+
+The JDK is used to develop, compile and run Java applications. The JRE provides the runtime environment required 
+to execute Java applications, while the JVM is responsible for executing bytecode, managing memory and performing 
+garbage collection.
+
+
+What is JVM?
+The Java Virtual Machine (JVM) is an abstract computing machine that provides a runtime environment for executing Java bytecode.
+
+The JVM acts as an intermediate layer between Java bytecode and the underlying operating system and hardware.
+
+It is responsible for executing Java programs, managing memory, providing security checks and optimizing application performance.
+
+flowchart TD
+    A["Java Source Code (.java)"] --> B["Java Compiler (javac)"]
+    B --> C["Bytecode (.class)"]
+    C --> D["Java Virtual Machine"]
+    D --> E["Operating System and Hardware"]
+
+Why is it called a Virtual Machine?
+A physical computer consists of hardware components such as a CPU and memory.
+
+The JVM provides a software-based computing environment with its own:
+- Instruction set (bytecode instructions).
+- Memory areas.
+- Execution engine.
+- Thread management.
+- Class loading mechanism.
+It is called a virtual machine because it provides an abstract computing environment for Java programs without requiring them to interact directly with the underlying physical hardware.
+3. Responsibilities of the JVM
+Responsibility	Explanation
+Class Loading	Loads required .class files into the runtime environment.
+Bytecode Verification	Verifies that bytecode follows JVM rules and is structurally valid.
+Memory Allocation	Allocates memory for objects, variables and method execution.
+Bytecode Execution	Executes bytecode using the interpreter and JIT compiler.
+Thread Management	Supports the creation, execution and synchronization of threads.
+Garbage Collection	Automatically reclaims memory occupied by unreachable objects.
+Exception Handling	Supports throwing, propagating and handling exceptions during execution.
+Runtime Optimization	Improves performance through JIT compilation and other optimizations.
+
+JVM Architecture
+flowchart TD
+    A["Bytecode (.class)"] --> B["Class Loader Subsystem"]
+    B --> C["Runtime Data Areas"]
+    C --> D["Execution Engine"]
+    D --> E["Interpreter"]
+    D --> F["JIT Compiler"]
+    D --> G["Garbage Collector"]
+    E --> H["Operating System and Hardware"]
+    F --> H
+
+The JVM consists of three major components:
+A. Class Loader Subsystem
+Responsible for loading, linking and initializing Java classes.
+
+It has three main stages:
+- Loading
+- Linking
+- Initialization
+B. Runtime Data Areas
+Responsible for managing memory during program execution.
+- Method Area
+- Heap Memory
+- JVM Stack
+- Program Counter Register
+- Native Method Stack
+C. Execution Engine
+Responsible for executing Java bytecode and supporting runtime memory management.
+- Interpreter: Reads and executes bytecode instructions.
+- JIT Compiler: Converts frequently executed bytecode into native machine code.
+- Garbage Collector: Automatically reclaims unused object memory.
+
+No. JVM implementations are platform-dependent, but Java bytecode is platform-independent.
+
+Interview Answer
+The JVM, or Java Virtual Machine, is an abstract computing machine that provides a runtime environment
+for executing Java bytecode. It is responsible for class loading, bytecode verification, memory management, 
+garbage collection, exception handling and bytecode execution. It uses an interpreter and a JIT compiler to 
+execute and optimize Java programs. JVM implementations are platform-dependent, whereas Java bytecode is platform-independent, which enables Java's Write Once, Run Anywhere principle.
+
+Is JVM a compiler or an interpreter?
+The JVM itself is a runtime execution environment, not simply a compiler or interpreter.
+
+It contains both:
+- An interpreter to execute bytecode.
+- A JIT compiler to convert frequently executed bytecode into native machine code.
+
+
+Class Loader Subsystem--
+The Class Loader subsystem loads Java classes into the JVM when required.
+
+It performs three major operations.
+Operation	Responsibility
+Loading-Loads the binary representation of a class
+Linking-Verifies, prepares and resolves class information
+Initialization-	Executes class initialization logic
+
+
+Loading
+Loads the class bytecode and creates its runtime representation.
+Linking
+Linking consists of three activities:
+- Verification: Checks whether the bytecode satisfies JVM constraints.
+- Preparation: Allocates storage for class variables and assigns initial default values.
+- Resolution: Resolves symbolic references into concrete runtime references.
+Initialization
+Executes static variable initializers and static initialization blocks.
+class Example {
+
+    static int number = 100;
+
+    static {
+        System.out.println("Class initialized");
+    }
+}
+
+Types of built-in Class Loaders
+Class Loader	Responsibility
+Bootstrap Class Loader	Loads essential Java runtime classes
+Platform Class Loader	Loads platform-related classes
+Application Class Loader	Loads application classes and dependencies
+
+Runtime Data Areas
+The JVM divides runtime memory into several areas.
+flowchart TD
+    A["JVM Runtime Data Areas"]
+    B["Shared Memory"]
+    C["Thread-Specific Memory"]
+
+    A --> B
+    A --> C
+
+    B --> D["Heap"]
+    B --> E["Method Area"]
+
+    C --> F["JVM Stack"]
+    C --> G["PC Register"]
+    C --> H["Native Method Stack"]
+
+Heap Memory
+Heap memory is used for allocating objects and arrays.
+Employee employee = new Employee();
+
+The Employee object is conceptually allocated in heap memory.
+
+Heap memory is:
+- Shared among threads
+- Managed by the garbage collector
+- Created when the JVM starts
+B. JVM Stack
+Each thread has its own JVM stack.
+
+It contains stack frames associated with method execution.
+
+A stack frame includes:
+- Local variables
+- Operand stack
+- Method execution information
+public void calculate() {
+
+    int a = 10;
+    int b = 20;
+    int result = a + b;
+}
+
+These local variables belong to the method's stack frame under the JVM execution model.
+
+When the method completes, its stack frame is removed.
+C. Method Area
+The Method Area stores per-class structures such as:
+- Class metadata
+- Method information
+- Field information
+- Runtime constant pools
+- Method bytecode
+In the HotSpot JVM, class metadata is primarily stored in an area called Metaspace.
+D. PC Register
+PC stands for Program Counter.
+
+Each JVM thread has its own PC register, which tracks the current JVM instruction being executed for non-native methods.
+E. Native Method Stack
+Supports the execution of native methods written in languages other than Java, such as C or C++.
+3. Execution Engine
+The Execution Engine executes bytecode.
+
+Its major components in common JVM implementations are:
+Interpreter
+Executes bytecode instructions without requiring all of them to be compiled into native code beforehand.
+JIT Compiler
+JIT stands for Just-In-Time Compiler.
+
+It improves performance by compiling frequently executed bytecode into native machine code during runtime.
+Garbage Collector
+Automatically reclaims memory occupied by unreachable objects.
+4. JNI — Java Native Interface
+JNI allows Java code to interact with native applications and libraries written in languages such as C and C++.
+5. Native Method Libraries
+These are platform-specific libraries used when executing native methods.
+Stack vs Heap Memory
+Feature	Stack	Heap
+Stores	Method frames and local variables	Objects and arrays
+Ownership	Individual thread	Shared among threads
+Memory management	Method frame lifecycle	Garbage collection
+Common error	StackOverflowError	OutOfMemoryError
+
+
+Compilation and Execution Process
+Java program execution involves several stages.
+Step 1: Write source code
+Create a file named Main.java.
+public class Main {
+
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}
+
+Step 2: Compile source code
+javac Main.java
+
+The Java compiler checks the source code for compilation errors and generates bytecode.
+
+Generated file:
+Main.class
+
+Step 3: Execute bytecode
+java Main
+
+The Java launcher starts the JVM and executes the application.
+
+
+Complete execution flow
+flowchart TD
+    A["Main.java"]
+    B["Java Compiler"]
+    C{"Compilation successful?"}
+    D["Compilation Error"]
+    E["Main.class - Bytecode"]
+    F["Class Loading and Verification"]
+    G["Interpreter / JIT Compiler"]
+    H["Program Output"]
+
+    A --> B --> C
+    C -->|No| D
+    C -->|Yes| E
+    E --> F --> G --> H
+
+
+Output:
+Hello Java
+
+What is source code?
+Human-readable programming instructions written by developers.
+What is bytecode?
+Bytecode is an intermediate instruction format generated by the Java compiler.
+- Stored in .class files
+- Designed for JVM execution
+- Platform independent
+- Not directly executed by most processors
+We can inspect bytecode using:
+javap -c Main
+
+What is machine code?
+Machine code consists of processor-specific instructions that the CPU can execute directly.
+Compiler vs Interpreter vs JIT Compiler
+Compiler	Interpreter	JIT Compiler
+Translates code before execution	Executes instructions during runtime	Compiles selected code during runtime
+Java compiler generates bytecode	JVM interpreter executes bytecode	Generates native machine code
+Detects compilation errors	Runtime errors may occur during execution	Improves runtime performance
+
+
+Types of Errors in Java
+1. Compilation Error
+Occurs when the program violates compilation rules.
+int number = "Hello";
+
+A string cannot be assigned directly to an int.
+2. Runtime Error
+Occurs during program execution.
+int number = 0;
+int result = 10 / number;
+
+Throws:
+ArithmeticException
+
+3. Logical Error
+The program compiles and runs, but produces an incorrect result.
+int a = 10;
+int b = 20;
+
+int sum = a - b;
+
+The intended operation is addition, but subtraction was performed.
+
+
+
+Platform Independence
+Platform independence means that the same compiled Java bytecode can run on different operating systems without 
+recompilation, provided the runtime and required dependencies are compatible.
+
+Java achieves platform independence through bytecode and the JVM.
+Write Once, Run Anywhere
+
+flowchart TD
+    A["Java Source Code"]
+    B["Java Compiler"]
+    C["Same Java Bytecode"]
+
+    A --> B --> C
+
+    C --> D["Windows JVM"]
+    C --> E["Linux JVM"]
+    C --> F["macOS JVM"]
+
+    D --> G["Windows"]
+    E --> H["Linux"]
+    F --> I["macOS"]
+
+How does Java achieve platform independence?
+1. The developer writes Java source code.
+2. The Java compiler converts source code into bytecode.
+3. The same bytecode can be distributed to different systems.
+4. Each system uses its compatible JVM.
+5. The JVM executes the bytecode according to its underlying platform.
+Java vs C/C++ compilation
+Java	C/C++
+Typically compiled into bytecode	Typically compiled into native machine code
+Bytecode is platform independent	Native executables are platform dependent
+Requires a JVM	Native execution usually does not require a virtual machine
+Supports automatic garbage collection	Supports manual memory management and other memory management techniques
+
+
+Platform independence limitations
+Java applications may still have platform-specific dependencies, including:
+- Native libraries
+- Operating-system-specific file paths
+- External system commands
+- Hardware dependencies
+- Java version compatibility
+Interview answer:
+
+Java achieves platform independence by compiling source code into platform-independent bytecode. This bytecode can run on any operating system with a compatible JVM. Although Java bytecode is platform independent, the JVM implementation itself is platform dependent.
+1.7 First Java Program
+public class HelloWorld {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello, World!");
+
+    }
+}
+
+Output:
+Hello, World!
+
+
+| Specifier | Purpose |
+|---|---|
+| `%d` | Decimal integer |
+| `%f` | Floating-point value |
+| `%s` | String |
+| `%c` | Character |
+| `%b` | Boolean representation |
+| `%n` | Platform-specific line separator |
+| `%.2f` | Floating-point value with two decimal places |
+
+
+Understanding public static void main
+public static void main(String[] args)
+
+This is the traditional main method signature used as the entry point of a Java application.
+Each component explained
+Component	Purpose
+public	Makes the method publicly accessible
+static	Allows invocation without creating a class instance
+void	Indicates the method does not return a value
+main	Name of the entry-point method
+String[]	Array of command-line arguments
+args	Name of the array parameter
+
+
+1. Why public?
+The traditional Java launcher requires the entry-point method to be publicly accessible.
+public static void main(String[] args)
+
+This allows the launcher to invoke it from outside the application class.
+2. Why static?
+A static method belongs to the class rather than an individual object.
+
+The traditional main method can be invoked without creating an instance of the class.
+class Example {
+
+    static void display() {
+        System.out.println("Java");
+    }
+}
+
+We can call the static method using:
+Example.display();
+
+No object creation is required.
+3. Why void?
+The traditional main method does not return a value to its caller.
+public static void main(String[] args)
+
+We can terminate the application with an exit status using:
+System.exit(0);
+
+An exit status of 0 conventionally represents successful termination.
+4. Why main?
+main is the name recognized as the application entry point by the traditional Java launching mechanism.
+
+It is a method name, not a Java keyword.
+5. What is String[] args?
+It is an array used to receive command-line arguments.
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println(args[0]);
+        System.out.println(args[1]);
+
+    }
+}
+
+Execution:
+javac Main.java
+java Main Venu Java
+
+Output:
+Venu
+Java
+
+All command-line arguments are initially received as strings.
+Safe handling of command-line arguments
+public class Main {
+
+    public static void main(String[] args) {
+
+        if (args.length > 0) {
+            System.out.println(args[0]);
+        } else {
+            System.out.println("No arguments provided");
+        }
+
+    }
+}
+
+Without checking the array length, accessing a missing argument can cause an ArrayIndexOutOfBoundsException.
+Can we change the name of args?
+Yes.
+public static void main(String[] names)
+
+The parameter name is not important.
+Valid traditional main method declarations
+public static void main(String[] args)
+
+static public void main(String[] args)
+
+public static void main(String args[])
+
+public static void main(String... args)
+
+All four are valid.
+Can we overload the main method?
+Yes. Java allows method overloading.
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println("Original main method");
+
+        main(100);
+    }
+
+    public static void main(int number) {
+
+        System.out.println("Overloaded main method: " + number);
+    }
+}
+
+Output:
+Original main method
+Overloaded main method: 100
+
+The traditional Java launcher first invokes the main method with the String[] parameter.
+Can we override the main method?
+No. Static methods cannot be overridden in the same way as instance methods.
+
+A subclass can declare a static method with the same signature, which is called method hiding.
+Is the traditional main method mandatory?
+Not every Java class requires a main method.
+
+For example:
+- Model classes
+- Service classes
+- Repository classes
+- Utility classes
+- Library classes
+They can be used by other classes without declaring their own main method.
+
+Additionally, Java 25 supports simplified entry-point declarations, including instance main methods.
+void main() {
+    System.out.println("Hello Java");
+}
+
+For enterprise development and interviews, learn the traditional public static void main(String[] args) signature first, as it remains widely used.
+
+Keywords, Identifiers and Comments
+1. Java Keywords
+Keywords are reserved words that have predefined meanings in the Java language.
+
+They cannot be used as ordinary identifiers, such as variable names or class names.
+
+Example:
+int number = 100;
+
+Here, int is a keyword.
+
+Incorrect:
+int class = 100;
+
+The keyword class cannot be used as a variable name.
+
+Java Keyword Categories
+
+| Category | Keywords |
+|---|---|
+| Primitive data types | `boolean`, `byte`, `char`, `short`, `int`, `long`, `float`, `double` |
+| Access modifiers | `public`, `private`, `protected` |
+| Class and object | `class`, `new`, `this`, `super`, `extends`, `implements`, `instanceof`, `interface` |
+| Control flow | `if`, `else`, `switch`, `case`, `default` |
+| Loops | `for`, `while`, `do` |
+| Jump statements | `break`, `continue`, `return` |
+| Exception handling | `try`, `catch`, `finally`, `throw`, `throws` |
+| Non-access modifiers | `static`, `final`, `abstract`, `synchronized`, `volatile`, `transient`, `native`, `strictfp` |
+| Packages | `package`, `import` |
+| Other reserved keywords | `void`, `enum`, `assert` |
+| Reserved but unused | `const`, `goto` |
+| Reserved identifier | `_` |
+
+
+
+2. Java Identifiers
+An identifier is a name given to a programming element.
+
+Identifiers are used for naming:
+- Classes
+- Methods
+- Variables
+- Interfaces
+- Packages
+- Parameters
+- Constants
+class Employee {
+
+    int employeeId = 101;
+
+    void displayDetails() {
+
+        System.out.println(employeeId);
+    }
+}
+Here, Employee, employeeId and displayDetails are identifiers.
+Rules for identifiers
+- Can contain letters, digits, underscores and dollar signs, subject to Java's Unicode identifier rules.
+- Cannot start with a digit.
+- Cannot contain spaces.
+- Cannot be a reserved keyword.
+- Cannot be true, false or null.
+- Java identifiers are case-sensitive.
+- A single underscore is not allowed as an ordinary identifier from Java 9 onwards.
+Valid and invalid identifiers
+Identifier	Valid?	Reason
+employeeName	Yes	Valid identifier
+_salary	Yes	Starts with underscore
+$amount	Yes	Dollar sign is permitted
+number1	Yes	Digits are allowed after the first character
+1number	No	Starts with a digit
+employee name	No	Contains a space
+employee-name	No	Contains a hyphen
+class	No	Reserved keyword
+null	No	Reserved literal
+_	No	Reserved in modern Java
+Java Naming Conventions
+Naming conventions improve readability and maintainability. They are conventions, not mandatory compiler rules.
+Element	Convention	Example
+Class	PascalCase	EmployeeDetails
+Interface	PascalCase	PaymentService
+Method	camelCase	calculateSalary()
+Variable	camelCase	employeeName
+Constant	UPPER_SNAKE_CASE	MAX_RETRY_COUNT
+Package	Lowercase	com.jvs.service
+Type parameter	Short uppercase name	T, E, K, V
+Example:
+package com.jvs.service;
+
+public class EmployeeService {
+
+    private static final int MAX_EMPLOYEES = 100;
+
+    private String employeeName;
+
+    public void displayEmployeeDetails() {
+
+        System.out.println(employeeName);
+    }
+}
+3. Comments in Java
+Comments are used to explain code, improve readability and document program functionality.
+
+Java supports three major types of comments.
+A. Single-line comment
+Starts with //.
+// Declare an integer variable
+int number = 100;
+B. Multi-line comment
+Starts with /* and ends with */.
+/*
+This method calculates
+the total salary of an employee.
+*/
+Multi-line comments cannot be nested.
+C. Documentation comment
+Starts with /** and ends with */.
+
+Documentation comments are used to generate API documentation through the javadoc tool.
+public class Calculator {
+
+    /**
+     * Adds two integer values.
+     *
+     * @param a the first number
+     * @param b the second number
+     * @return the sum of two numbers
+     */
+    public int add(int a, int b) {
+
+        return a + b;
+    }
+}
+Common Javadoc tags
+Tag	Purpose
+@author	Specifies the author
+@version	Specifies the version
+@param	Describes a method parameter
+@return	Describes the returned value
+@throws	Describes an exception
+@since	Indicates when a feature was introduced
+@see	Provides a related reference
+@deprecated	Documents deprecated functionality
+Generate documentation using:
+javadoc Calculator.java
 
 
 
 
 
 
+Chapter 1 — Interview Questions
+No.	Question
+1	What is Java?
+2	What are the important features of Java?
+3	Why is Java platform independent?
+4	Is Java a purely object-oriented language?
+5	Is Java compiled or interpreted?
+6	What is the difference between JDK, JRE and JVM?
+7	Is JVM platform independent?
+8	What is bytecode?
+9	Explain Java compilation and execution.
+10	Explain JVM architecture.
+11	What is a Class Loader?
+12	What are the types of Class Loaders?
+13	What is a JIT compiler?
+14	What is garbage collection?
+15	What is the difference between stack and heap memory?
+16	What is the Method Area?
+17	Why is the traditional main method public?
+18	Why is the traditional main method static?
+19	Why is the traditional main method void?
+20	Can we overload the main method?
+21	Can we override the static main method?
+22	Can we change the name of args?
+23	Is main a Java keyword?
+24	Are true, false and null keywords?
+25	What is the difference between keywords and identifiers?
+26	What are the types of comments in Java?
+27	What is the difference between compilation and runtime errors?
+28	What is JNI?
+29	What is the difference between print, println and printf?
+30	What makes Java robust and secure?
+Practical Exercises
+Complete these programs before moving to Chapter 2.
+1. Write a Java program to print your personal details.
+2. Compile and execute a Java program using the terminal.
+3. Print the sum of two numbers.
+4. Receive your name and city through command-line arguments.
+5. Demonstrate main method overloading.
+6. Demonstrate print(), println() and printf().
+7. Write a program using all three types of comments.
+8. Inspect a compiled Java class using javap -c.
+9. Create a program demonstrating static initialization.
+10. Generate documentation using the javadoc command.
+Chapter 1 — Learning Checklist
+- [ ] 1.1 Introduction to Java
+- [ ] 1.2 History and features of Java
+- [ ] 1.3 JDK, JRE and JVM
+- [ ] 1.4 Java architecture
+- [ ] 1.5 Compilation and execution process
+- [ ] 1.6 Platform independence
+- [ ] 1.7 First Java program
+- [ ] 1.8 Understanding public static void main
+- [ ] 1.9 Keywords, identifiers and comments
+- [ ] Interview question preparation
+- [ ] Practical exercises
+Once you understand all nine topics and complete the exercises, you can mark Chapter 1 as completed.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Overall progress after completion: 1/21 chapters · 9/224 topics · 4.76% of chapters completed.
 
 
