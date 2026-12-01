@@ -1,1 +1,324 @@
+Chapter 1: Java Fundamentals
+Java is a high-level, class-based, general-purpose, object-oriented programming language designed to develop
+platform-independent, secure, and reliable applications.
+
+Java allows developers to write a program once and execute it on different operating systems that have a compatible 
+Java Virtual Machine (JVM).
+
+This concept is known as:
+WORA — Write Once, Run Anywhere.
+
+Why do we use Java?
+- Platform independence
+- Object-oriented programming
+- Automatic memory management ---
+- Multithreading support
+- Exception handling
+- Strong type checking
+- Extensive standard libraries
+- Large developer community
+- Enterprise application development
+
+Is Java compiled or interpreted?
+Java uses both compilation and interpretation, along with Just-In-Time (JIT) compilation during execution.
+- The Java compiler converts source code into bytecode.
+- The JVM executes the bytecode.
+- The JIT compiler can convert frequently executed bytecode into native machine code to improve performance.
+flowchart TD
+    A["Java Source Code (.java)"] --> B["Java Compiler (javac)"]
+    B --> C["Bytecode (.class)"]
+    C --> D["JVM"]
+    D --> E["Class Loader and Bytecode Verifier"]
+    E --> F["Execution Engine"]
+    F --> G["Interpreter"]
+    F --> H["JIT Compiler"]
+    H --> I["Native Machine Code"]
+    G --> J["Program Execution"]
+    I --> J
+
+Interview Answer
+Java is both a compiled and interpreted language. Initially, the Java compiler converts source code into platform-independent 
+bytecode. During runtime, the JVM executes this bytecode using an interpreter and a Just-In-Time compiler. 
+The JIT compiler converts frequently executed bytecode into native machine code to improve performance. 
+This hybrid execution approach provides both platform independence and efficient execution.
+
+whar is this nativemachin level code
+What is Native Machine Code?
+Native machine code is a set of binary instructions that a CPU can directly understand and execute without requiring further interpretation.
+
+It consists of instructions represented using binary digits (0 and 1).
+
+These instructions tell the processor to perform operations such as:
+
+Adding two numbers.
+Comparing values.
+Loading data from memory.
+Storing data in memory.
+Performing arithmetic operations.
+1. Understanding the different levels of code
+Consider the following Java statement:
+int c = a + b;
+Level 1: Java Source Code
+int c = a + b;
+
+Human-readable code.
+Understood by programmers.
+Cannot be directly executed by the CPU.
+Level 2: Java Bytecode
+The Java compiler (javac) converts the source code into bytecode.
+
+iload_1
+iload_2
+iadd
+istore_3
+Instruction	Meaning
+iload_1	Load integer a
+iload_2	Load integer b
+iadd	Add two integers
+istore_3	Store the result in c
+Bytecode is understood by the JVM, not directly by the physical CPU.
+
+Level 3: Native Machine Code
+The JIT compiler can convert bytecode into instructions specific to the CPU.
+
+For example, an x86 processor instruction might be represented as:
+
+Assembly representation:
+
+ADD EAX, EBX
+Machine code representation:
+
+00000001 11011000
+The CPU can directly execute this binary instruction.
+
+
+Why does the JIT compiler generate native machine code?
+Suppose a Java method is executed thousands of times.
+
+Instead of repeatedly interpreting its bytecode, the JIT compiler can compile that method into native machine code.
+
+Subsequent calls can execute the compiled code directly on the CPU, reducing interpretation overhead and improving performance.
+Interview Answer
+Native machine code is a set of processor-specific binary instructions that can be directly executed by the CPU. In Java, the JIT compiler converts frequently executed bytecode into native machine code during runtime to improve application performance. Unlike Java bytecode, native machine code is architecture-dependent.
+
+Remember:
+- Source code → Understood by programmers.
+- Bytecode → Understood by the JVM.
+- Native machine code → Understood by the CPU.
+
+To execute Java bytecode, the JVM typically uses two mechanisms: the Interpreter and the JIT Compiler.
+1. Interpreter
+The interpreter reads bytecode instructions and executes them one by one.
+- Works during runtime.
+- Does not require compiling the entire method into native machine code before execution.
+- Has additional overhead when the same bytecode is executed repeatedly.
+2. JIT Compiler (Just-In-Time Compiler)
+The JIT compiler converts frequently executed bytecode into native machine code during runtime.
+- Identifies frequently executed code.
+- Converts it into CPU-specific machine instructions.
+- Stores the compiled code in runtime memory.
+- Reuses the compiled code for subsequent executions.
+- Improves performance by reducing interpretation overhead.
+
+
+Is Java a purely object-oriented language?
+No. Java is not considered a purely object-oriented programming language because it supports primitive data types.
+int number = 100;
+char grade = 'A';
+boolean status = true;
+
+These primitive values are not objects.
+
+Primitive Types and Wrapper Classes
+Every primitive data type has a corresponding wrapper class.
+String name = "Venu";
+
+Integer number = 100;
+
+Character grade = 'A';
+
+Boolean status = true;
+
+Interview Answer
+Java is not a purely object-oriented programming language because it supports eight primitive data types, 
+such as int, char, and boolean, whose values are not objects. However, Java provides corresponding wrapper classes,
+such as Integer, Character, and Boolean, to represent primitive values as objects.
+
+History of Java
+Java was developed by James Gosling and his team at Sun Microsystems.
+
+Initially, it was designed for electronic and embedded devices. Later, it became widely used for internet and enterprise applications.
+Year	Event
+1991	Java development began under the Green Project
+1991	Originally named Oak
+1995	Renamed Java and publicly introduced
+1996	JDK 1.0 released
+2004	Java 5 introduced generics and annotations
+2010	Oracle acquired Sun Microsystems
+2014	Java 8 introduced lambda expressions and Streams
+2017	Java 9 introduced the module system
+2018	Java 11 released
+2021	Java 17 released
+2023	Java 21 released
+2025	Java 25 released
+
+
+Major Features of Java
+1. Simple
+Java was designed to be easier to use than languages such as C++ by removing or simplifying several complex language features.
+
+Java does not directly support:
+- Explicit pointer arithmetic
+- Multiple inheritance through classes
+- User-defined operator overloading
+- Manual memory deallocation
+- Header files
+2. Object-Oriented
+Java supports organizing programs using classes and objects.
+
+The four major principles of object-oriented programming are:
+- Encapsulation
+- Abstraction
+- Inheritance
+- Polymorphism
+Example:
+class Employee {
+
+    String name = "Venu";
+
+    void work() {
+        System.out.println("Employee is working");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee employee = new Employee();
+
+        employee.work();
+    }
+}
+
+Here, Employee is a class and employee is a reference to an object.
+3. Platform Independent
+Java source code is compiled into platform-independent bytecode instead of operating-system-specific machine code.
+
+This bytecode can run on different platforms using compatible JVM implementations.
+4. Secure
+Java provides several security mechanisms:
+- Bytecode verification
+- Type checking
+- Access modifiers
+- Controlled memory access
+- Security and cryptography APIs
+- Class-loading mechanisms
+However, Java applications are not automatically secure. Developers must also implement proper authentication,
+authorization, input validation and dependency management.
+5. Robust
+Robust means reliable and capable of handling errors effectively.
+
+Java provides:
+- Exception handling
+- Garbage collection
+- Strong type checking
+- Array bounds checking
+- Automatic memory management
+try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+
+The program handles the exception instead of terminating abruptly at that point.
+6. Multithreaded
+Java supports executing multiple threads within a process.
+class Task extends Thread {
+
+    public void run() {
+        System.out.println("Task is running");
+    }
+}
+
+Multithreading is useful in:
+- Web servers
+- Backend applications
+- Parallel data processing
+- Background tasks
+7. Portable
+Java defines consistent primitive data type sizes and bytecode formats across platforms.
+
+For example, a Java int is always a 32-bit signed integer.
+
+Applications that avoid platform-specific dependencies are easier to move between operating systems.
+8. High Performance
+Java uses a Just-In-Time compiler to optimize frequently executed code.
+
+Instead of interpreting the same bytecode repeatedly, the JVM can compile it into native machine code.
+9. Distributed
+Java provides libraries and networking capabilities for building applications that communicate across different systems.
+
+Examples include:
+- Socket programming
+- HTTP communication
+- REST APIs
+- Microservices
+10. Dynamic
+Java supports loading classes at runtime, dynamic linking and reflection.
+
+These capabilities are widely used by frameworks such as Spring Boot.
+11. Automatic Memory Management
+Java uses a Garbage Collector (GC) to reclaim memory occupied by objects that are no longer reachable.
+Employee employee = new Employee();
+
+employee = null;
+
+If the object has no other reachable references, it becomes eligible for garbage collection.
+
+This does not mean the object will be removed immediately.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
