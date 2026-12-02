@@ -1,1 +1,2864 @@
+What are Control Flow Statements?
+Control flow statements determine the order in which instructions are executed in a Java program.
 
+By default, Java executes statements sequentially, from top to bottom. However, control flow statements allow us to:
+- Execute statements based on conditions.
+- Choose between multiple operations.
+- Repeat a block of code.
+- Skip particular iterations.
+- Terminate a loop or method.
+Classification of Control Flow Statements
+#chatgpt-mermaid-_r_b6o_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_b6o_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b6o_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b6o_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_b6o_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_b6o_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_b6o_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_b6o_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_b6o_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_b6o_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b6o_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b6o_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_b6o_ p{margin:0;}#chatgpt-mermaid-_r_b6o_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_b6o_ .label text,#chatgpt-mermaid-_r_b6o_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .node rect,#chatgpt-mermaid-_r_b6o_ .node circle,#chatgpt-mermaid-_r_b6o_ .node ellipse,#chatgpt-mermaid-_r_b6o_ .node polygon,#chatgpt-mermaid-_r_b6o_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .rough-node .label text,#chatgpt-mermaid-_r_b6o_ .node .label text,#chatgpt-mermaid-_r_b6o_ .image-shape .label,#chatgpt-mermaid-_r_b6o_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_b6o_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .rough-node .label,#chatgpt-mermaid-_r_b6o_ .node .label,#chatgpt-mermaid-_r_b6o_ .image-shape .label,#chatgpt-mermaid-_r_b6o_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_b6o_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_b6o_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b6o_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b6o_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_b6o_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b6o_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b6o_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b6o_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_b6o_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_b6o_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b6o_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_b6o_ .icon-shape,#chatgpt-mermaid-_r_b6o_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b6o_ .icon-shape p,#chatgpt-mermaid-_r_b6o_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_b6o_ .icon-shape .label rect,#chatgpt-mermaid-_r_b6o_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b6o_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_b6o_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_b6o_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_b6o_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_b6o_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_b6o_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_b6o_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_b6o_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b6o_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_b6o_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b6o_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b6o_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b6o_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_b6o_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_b6o_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .node rect,#chatgpt-mermaid-_r_b6o_ .node circle,#chatgpt-mermaid-_r_b6o_ .node ellipse,#chatgpt-mermaid-_r_b6o_ .node polygon,#chatgpt-mermaid-_r_b6o_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b6o_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_b6o_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_b6o_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_b6o_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b6o_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Control Flow StatementsDecision-Making StatementsLooping StatementsJump Statementsif, else, switchfor, while, do-while, enhancedforbreak, continue, return
+
+
+
+
+Category	Purpose	Statements
+Decision-making	Executes code based on conditions	if, else, switch
+Looping	Repeatedly executes a block of code	for, while, do-while, enhanced for
+Jump	Transfers the control of execution	break, continue, return
+
+
+4.1 if, else and Nested if
+Decision-making statements are used to control the execution of a program based on boolean conditions.
+
+Java supports the following forms:
+- Simple if
+- if-else
+- if-else-if ladder
+- Nested if
+1. Simple if Statement
+The if statement executes a block of code only when the specified condition evaluates to true.
+Syntax
+if (condition) {
+    // Statements
+}
+
+Execution Flow
+#chatgpt-mermaid-_r_b74_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_b74_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b74_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b74_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_b74_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_b74_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_b74_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_b74_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_b74_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_b74_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b74_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b74_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_b74_ p{margin:0;}#chatgpt-mermaid-_r_b74_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_b74_ .label text,#chatgpt-mermaid-_r_b74_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .node rect,#chatgpt-mermaid-_r_b74_ .node circle,#chatgpt-mermaid-_r_b74_ .node ellipse,#chatgpt-mermaid-_r_b74_ .node polygon,#chatgpt-mermaid-_r_b74_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .rough-node .label text,#chatgpt-mermaid-_r_b74_ .node .label text,#chatgpt-mermaid-_r_b74_ .image-shape .label,#chatgpt-mermaid-_r_b74_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_b74_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .rough-node .label,#chatgpt-mermaid-_r_b74_ .node .label,#chatgpt-mermaid-_r_b74_ .image-shape .label,#chatgpt-mermaid-_r_b74_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_b74_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_b74_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b74_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b74_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_b74_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b74_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b74_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b74_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_b74_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_b74_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b74_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_b74_ .icon-shape,#chatgpt-mermaid-_r_b74_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b74_ .icon-shape p,#chatgpt-mermaid-_r_b74_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_b74_ .icon-shape .label rect,#chatgpt-mermaid-_r_b74_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b74_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_b74_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_b74_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_b74_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_b74_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_b74_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b74_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_b74_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_b74_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b74_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_b74_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_b74_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b74_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_b74_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b74_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b74_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b74_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_b74_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_b74_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .node rect,#chatgpt-mermaid-_r_b74_ .node circle,#chatgpt-mermaid-_r_b74_ .node ellipse,#chatgpt-mermaid-_r_b74_ .node polygon,#chatgpt-mermaid-_r_b74_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b74_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_b74_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_b74_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_b74_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b74_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}StartConditionExecute if blockNext statementTrueFalse
+
+
+
+
+Example
+public class Main {
+
+    public static void main(String[] args) {
+
+        int age = 24;
+
+        if (age >= 18) {
+            System.out.println("Eligible to vote");
+        }
+
+        System.out.println("Program completed");
+    }
+}
+
+Output:
+Eligible to vote
+Program completed
+
+If the condition is false, the if block is skipped.
+Important Rule
+The condition of an if statement must evaluate to a boolean value.
+
+Incorrect:
+int number = 10;
+
+if (number) {
+    System.out.println("Hello");
+}
+
+Java does not treat nonzero integers as boolean values.
+
+Correct:
+if (number != 0) {
+    System.out.println("Hello");
+}
+
+2. if-else Statement
+The if-else statement executes one block when a condition is true and another block when the condition is false.
+Syntax
+if (condition) {
+    // Executes when true
+} else {
+    // Executes when false
+}
+
+Execution Flow
+#chatgpt-mermaid-_r_b83_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_b83_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b83_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b83_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_b83_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_b83_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_b83_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_b83_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_b83_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_b83_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b83_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b83_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_b83_ p{margin:0;}#chatgpt-mermaid-_r_b83_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_b83_ .label text,#chatgpt-mermaid-_r_b83_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .node rect,#chatgpt-mermaid-_r_b83_ .node circle,#chatgpt-mermaid-_r_b83_ .node ellipse,#chatgpt-mermaid-_r_b83_ .node polygon,#chatgpt-mermaid-_r_b83_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .rough-node .label text,#chatgpt-mermaid-_r_b83_ .node .label text,#chatgpt-mermaid-_r_b83_ .image-shape .label,#chatgpt-mermaid-_r_b83_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_b83_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .rough-node .label,#chatgpt-mermaid-_r_b83_ .node .label,#chatgpt-mermaid-_r_b83_ .image-shape .label,#chatgpt-mermaid-_r_b83_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_b83_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_b83_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b83_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b83_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_b83_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b83_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b83_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b83_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_b83_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_b83_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b83_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_b83_ .icon-shape,#chatgpt-mermaid-_r_b83_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b83_ .icon-shape p,#chatgpt-mermaid-_r_b83_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_b83_ .icon-shape .label rect,#chatgpt-mermaid-_r_b83_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b83_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_b83_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_b83_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_b83_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_b83_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_b83_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b83_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_b83_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_b83_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b83_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_b83_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_b83_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b83_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_b83_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b83_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b83_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b83_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_b83_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_b83_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .node rect,#chatgpt-mermaid-_r_b83_ .node circle,#chatgpt-mermaid-_r_b83_ .node ellipse,#chatgpt-mermaid-_r_b83_ .node polygon,#chatgpt-mermaid-_r_b83_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b83_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_b83_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_b83_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_b83_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b83_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}ConditionExecute if blockExecute else blockNext statementTrueFalse
+
+
+
+
+Example: Even or Odd
+int number = 15;
+
+if (number % 2 == 0) {
+    System.out.println("Even number");
+} else {
+    System.out.println("Odd number");
+}
+
+Output:
+Odd number
+
+Real-World Example: Order Validation
+int availableStock = 10;
+int requestedQuantity = 5;
+
+if (availableStock >= requestedQuantity) {
+    System.out.println("Order placed successfully");
+} else {
+    System.out.println("Insufficient stock");
+}
+
+This type of conditional logic is frequently used in Spring Boot service classes.
+3. if-else-if Ladder
+The if-else-if ladder is used when multiple conditions need to be checked.
+
+Java evaluates the conditions from top to bottom and executes the first block whose condition is true.
+Syntax
+if (condition1) {
+
+    // Block 1
+
+} else if (condition2) {
+
+    // Block 2
+
+} else if (condition3) {
+
+    // Block 3
+
+} else {
+
+    // Default block
+}
+
+Execution Flow
+#chatgpt-mermaid-_r_b8t_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_b8t_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b8t_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_b8t_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_b8t_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_b8t_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_b8t_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_b8t_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_b8t_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_b8t_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b8t_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b8t_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_b8t_ p{margin:0;}#chatgpt-mermaid-_r_b8t_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_b8t_ .label text,#chatgpt-mermaid-_r_b8t_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .node rect,#chatgpt-mermaid-_r_b8t_ .node circle,#chatgpt-mermaid-_r_b8t_ .node ellipse,#chatgpt-mermaid-_r_b8t_ .node polygon,#chatgpt-mermaid-_r_b8t_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .rough-node .label text,#chatgpt-mermaid-_r_b8t_ .node .label text,#chatgpt-mermaid-_r_b8t_ .image-shape .label,#chatgpt-mermaid-_r_b8t_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_b8t_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .rough-node .label,#chatgpt-mermaid-_r_b8t_ .node .label,#chatgpt-mermaid-_r_b8t_ .image-shape .label,#chatgpt-mermaid-_r_b8t_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_b8t_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_b8t_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b8t_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b8t_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_b8t_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b8t_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b8t_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b8t_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_b8t_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_b8t_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_b8t_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_b8t_ .icon-shape,#chatgpt-mermaid-_r_b8t_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_b8t_ .icon-shape p,#chatgpt-mermaid-_r_b8t_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_b8t_ .icon-shape .label rect,#chatgpt-mermaid-_r_b8t_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_b8t_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_b8t_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_b8t_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_b8t_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_b8t_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_b8t_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_b8t_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_b8t_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b8t_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_b8t_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_b8t_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b8t_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_b8t_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_b8t_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_b8t_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .node rect,#chatgpt-mermaid-_r_b8t_ .node circle,#chatgpt-mermaid-_r_b8t_ .node ellipse,#chatgpt-mermaid-_r_b8t_ .node polygon,#chatgpt-mermaid-_r_b8t_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_b8t_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_b8t_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_b8t_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_b8t_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_b8t_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Condition 1Block 1Condition 2Block 2Condition 3Block 3Else blockNext statementTrueFalseTrueFalseTrueFalse
+
+
+
+
+Example: Student Grade
+int marks = 85;
+
+if (marks >= 90) {
+
+    System.out.println("Grade A+");
+
+} else if (marks >= 80) {
+
+    System.out.println("Grade A");
+
+} else if (marks >= 70) {
+
+    System.out.println("Grade B");
+
+} else if (marks >= 60) {
+
+    System.out.println("Grade C");
+
+} else {
+
+    System.out.println("Grade D");
+}
+
+Output:
+Grade A
+
+Dry Run
+Condition	Result	Action
+85 >= 90	false	Check next condition
+85 >= 80	true	Print Grade A
+85 >= 70	Not evaluated	Skipped
+85 >= 60	Not evaluated	Skipped
+else	Not executed	Skipped
+
+
+Importance of Condition Order
+Incorrect:
+int marks = 95;
+
+if (marks >= 60) {
+    System.out.println("Grade C");
+} else if (marks >= 90) {
+    System.out.println("Grade A+");
+}
+
+Output:
+Grade C
+
+Although both conditions are true, only the first matching block is executed.
+4. Nested if
+A nested if is an if statement declared inside another if or else block.
+
+It is used when one condition depends on another condition.
+Syntax
+if (condition1) {
+
+    if (condition2) {
+
+        // Executes when both conditions are true
+    }
+}
+
+Example
+int age = 24;
+boolean hasDrivingLicense = true;
+
+if (age >= 18) {
+
+    if (hasDrivingLicense) {
+        System.out.println("Eligible to drive");
+    } else {
+        System.out.println("Driving license required");
+    }
+
+} else {
+    System.out.println("Not eligible to drive");
+}
+
+Output:
+Eligible to drive
+
+Real-World Example: Restaurant Ordering System
+boolean restaurantOpen = true;
+boolean itemAvailable = true;
+boolean paymentCompleted = true;
+
+if (restaurantOpen) {
+
+    if (itemAvailable) {
+
+        if (paymentCompleted) {
+            System.out.println("Order confirmed");
+        } else {
+            System.out.println("Payment pending");
+        }
+
+    } else {
+        System.out.println("Item unavailable");
+    }
+
+} else {
+    System.out.println("Restaurant closed");
+}
+
+Nested if vs Logical AND
+The following nested conditions:
+if (age >= 18) {
+
+    if (hasDrivingLicense) {
+        System.out.println("Eligible");
+    }
+}
+
+Can be simplified using logical AND:
+if (age >= 18 && hasDrivingLicense) {
+    System.out.println("Eligible");
+}
+
+However, nested if statements are useful when different failure conditions require different actions.
+Multiple if vs if-else-if
+Multiple Independent if Statements
+int number = 20;
+
+if (number > 10) {
+    System.out.println("Greater than 10");
+}
+
+if (number > 15) {
+    System.out.println("Greater than 15");
+}
+
+Output:
+Greater than 10
+Greater than 15
+
+if-else-if
+int number = 20;
+
+if (number > 10) {
+    System.out.println("Greater than 10");
+} else if (number > 15) {
+    System.out.println("Greater than 15");
+}
+
+Output:
+Greater than 10
+
+Multiple if	if-else-if
+Conditions are independent	Conditions belong to a single decision chain
+Multiple blocks can execute	At most one block executes
+All conditions are normally checked	Stops checking after the first true condition
+
+
+Dangling Else Problem
+Consider:
+int a = 10;
+int b = 20;
+
+if (a > 5)
+    if (b > 30)
+        System.out.println("Condition true");
+    else
+        System.out.println("Condition false");
+
+The else belongs to the nearest unmatched if, which is:
+if (b > 30)
+
+Output:
+Condition false
+
+Best practice: Always use curly braces, even when an if statement contains only one statement.
+4.2 Switch Statement
+The switch statement is a decision-making statement used to select a block of code based on the value of an expression.
+
+It is particularly useful when comparing a single variable against multiple predefined values.
+Syntax
+switch (expression) {
+
+    case value1:
+        // Statements
+        break;
+
+    case value2:
+        // Statements
+        break;
+
+    default:
+        // Statements
+}
+
+Components of a Switch Statement
+Component	Purpose
+switch	Evaluates the selector expression
+case	Defines a matching value
+break	Exits the switch statement
+default	Executes when no case matches
+
+
+Example: Days of the Week
+public class Main {
+
+    public static void main(String[] args) {
+
+        int day = 3;
+
+        switch (day) {
+
+            case 1:
+                System.out.println("Monday");
+                break;
+
+            case 2:
+                System.out.println("Tuesday");
+                break;
+
+            case 3:
+                System.out.println("Wednesday");
+                break;
+
+            case 4:
+                System.out.println("Thursday");
+                break;
+
+            case 5:
+                System.out.println("Friday");
+                break;
+
+            default:
+                System.out.println("Invalid day");
+        }
+    }
+}
+
+Output:
+Wednesday
+
+Switch Execution Flow
+#chatgpt-mermaid-_r_bc5_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_bc5_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_bc5_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_bc5_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_bc5_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_bc5_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_bc5_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_bc5_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_bc5_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_bc5_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bc5_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bc5_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_bc5_ p{margin:0;}#chatgpt-mermaid-_r_bc5_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_bc5_ .label text,#chatgpt-mermaid-_r_bc5_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .node rect,#chatgpt-mermaid-_r_bc5_ .node circle,#chatgpt-mermaid-_r_bc5_ .node ellipse,#chatgpt-mermaid-_r_bc5_ .node polygon,#chatgpt-mermaid-_r_bc5_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .rough-node .label text,#chatgpt-mermaid-_r_bc5_ .node .label text,#chatgpt-mermaid-_r_bc5_ .image-shape .label,#chatgpt-mermaid-_r_bc5_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_bc5_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .rough-node .label,#chatgpt-mermaid-_r_bc5_ .node .label,#chatgpt-mermaid-_r_bc5_ .image-shape .label,#chatgpt-mermaid-_r_bc5_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_bc5_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_bc5_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bc5_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bc5_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_bc5_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_bc5_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bc5_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bc5_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_bc5_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_bc5_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bc5_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_bc5_ .icon-shape,#chatgpt-mermaid-_r_bc5_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_bc5_ .icon-shape p,#chatgpt-mermaid-_r_bc5_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_bc5_ .icon-shape .label rect,#chatgpt-mermaid-_r_bc5_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bc5_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_bc5_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_bc5_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_bc5_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_bc5_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_bc5_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_bc5_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_bc5_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bc5_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_bc5_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bc5_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_bc5_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_bc5_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_bc5_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_bc5_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .node rect,#chatgpt-mermaid-_r_bc5_ .node circle,#chatgpt-mermaid-_r_bc5_ .node ellipse,#chatgpt-mermaid-_r_bc5_ .node polygon,#chatgpt-mermaid-_r_bc5_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_bc5_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_bc5_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_bc5_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_bc5_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bc5_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Evaluate switch expressionMatching case?Execute matching caseExecute default if presentBreak or fall-throughNext statementYesNo
+
+
+
+
+Supported Data Types
+For traditional constant-based switch statements:
+Data type	Supported?
+byte	Yes
+short	Yes
+int	Yes
+char	Yes
+Byte	Yes
+Short	Yes
+Integer	Yes
+Character	Yes
+String	Yes
+enum	Yes
+long	No
+float	No
+double	No
+boolean	No
+
+
+Java 21 also supports pattern matching for switch over reference types. The table above describes traditional switch usage, which is important for Java 8, Java 11 and Java 17 interviews.
+String-Based Switch
+String support in switch statements was introduced in Java 7.
+String status = "DELIVERED";
+
+switch (status) {
+
+    case "PLACED":
+        System.out.println("Order placed");
+        break;
+
+    case "PREPARING":
+        System.out.println("Food is being prepared");
+        break;
+
+    case "DELIVERED":
+        System.out.println("Order delivered");
+        break;
+
+    default:
+        System.out.println("Unknown status");
+}
+
+Output:
+Order delivered
+
+Enum-Based Switch
+Enums represent a fixed set of constants.
+enum OrderStatus {
+
+    PLACED,
+    PREPARING,
+    READY,
+    DELIVERED
+}
+
+OrderStatus status = OrderStatus.READY;
+
+switch (status) {
+
+    case PLACED:
+        System.out.println("Order received");
+        break;
+
+    case PREPARING:
+        System.out.println("Preparing food");
+        break;
+
+    case READY:
+        System.out.println("Ready for delivery");
+        break;
+
+    case DELIVERED:
+        System.out.println("Order delivered");
+        break;
+}
+
+Output:
+Ready for delivery
+
+Enums are widely used in Spring Boot applications to represent order statuses, payment statuses and event types.
+Fall-Through Behavior
+Fall-through occurs when a traditional switch case does not contain a break or another statement that transfers control out of the case.
+
+Execution continues into subsequent cases, regardless of whether their labels match.
+Example Without break
+int number = 2;
+
+switch (number) {
+
+    case 1:
+        System.out.println("One");
+
+    case 2:
+        System.out.println("Two");
+
+    case 3:
+        System.out.println("Three");
+
+    default:
+        System.out.println("Default");
+}
+
+Output:
+Two
+Three
+Default
+
+Dry Run
+Case	Action
+case 1	Skipped
+case 2	Matching case; executed
+case 3	Executed due to fall-through
+default	Executed due to fall-through
+
+
+Intentional Fall-Through
+Fall-through can be useful when multiple case values require the same operation.
+int day = 6;
+
+switch (day) {
+
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        System.out.println("Weekday");
+        break;
+
+    case 6:
+    case 7:
+        System.out.println("Weekend");
+        break;
+
+    default:
+        System.out.println("Invalid day");
+}
+
+Output:
+Weekend
+
+Rules of Traditional Switch Statements
+Rule 1: Case values must be compile-time constants
+Invalid:
+int value = 10;
+int number = 10;
+
+switch (number) {
+
+    case value:
+        System.out.println("Matched");
+        break;
+}
+
+Correct:
+final int value = 10;
+
+switch (number) {
+
+    case value:
+        System.out.println("Matched");
+        break;
+}
+
+Rule 2: Duplicate case values are not allowed
+switch (number) {
+
+    case 10:
+        break;
+
+    case 10: // Compilation error
+        break;
+}
+
+Rule 3: The default block is optional
+switch (number) {
+
+    case 1:
+        System.out.println("One");
+        break;
+}
+
+If no case matches and there is no default, the traditional switch statement completes without executing a case body.
+Rule 4: Default can appear anywhere
+int number = 5;
+
+switch (number) {
+
+    default:
+        System.out.println("Invalid");
+        break;
+
+    case 1:
+        System.out.println("One");
+        break;
+}
+
+Although valid, placing default at the end improves readability.
+Rule 5: Traditional reference-based switch with null
+String status = null;
+
+switch (status) {
+
+    case "ACTIVE":
+        System.out.println("Active");
+        break;
+
+    default:
+        System.out.println("Unknown");
+}
+
+Runtime exception:
+NullPointerException
+
+The traditional default case does not handle a null selector automatically.
+if-else vs Switch
+if-else	Switch
+Supports complex boolean conditions	Traditionally matches predefined values
+Can compare multiple variables	Evaluates a selector expression
+Supports ranges	Traditionally does not directly support ranges
+Suitable for dynamic conditions	Suitable for fixed categories
+No fall-through between branches	Traditional colon-style cases can fall through
+
+
+Example where if-else is more suitable:
+if (salary >= 50000 && experience >= 2) {
+    System.out.println("Eligible");
+}
+
+Example where switch is more suitable:
+switch (orderStatus) {
+    case PLACED:
+    case PREPARING:
+    case READY:
+    case DELIVERED:
+}
+
+4.3 Modern Switch Expressions
+Switch expressions became a permanent Java feature in Java 14.
+
+They are available in Java 17, which you have used in your backend and microservices projects.
+
+Modern switch features include:
+- Returning a value from a switch expression.
+- Arrow-style case labels.
+- Multiple values in a single case.
+- The yield keyword.
+- Improved readability.
+- No accidental fall-through with arrow-style cases.
+Traditional Switch vs Modern Switch
+Traditional Switch
+int day = 2;
+String result;
+
+switch (day) {
+
+    case 1:
+        result = "Monday";
+        break;
+
+    case 2:
+        result = "Tuesday";
+        break;
+
+    default:
+        result = "Invalid day";
+}
+
+Modern Switch Expression
+int day = 2;
+
+String result = switch (day) {
+
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    case 3 -> "Wednesday";
+
+    default -> "Invalid day";
+};
+
+System.out.println(result);
+
+Output:
+Tuesday
+
+Notice the semicolon after the closing brace because the switch expression is part of a variable declaration.
+1. Arrow-Style Switch Statement
+Arrow-style labels can also be used in a switch statement without returning a value.
+int number = 2;
+
+switch (number) {
+
+    case 1 -> System.out.println("One");
+
+    case 2 -> System.out.println("Two");
+
+    case 3 -> System.out.println("Three");
+
+    default -> System.out.println("Invalid");
+}
+
+Output:
+Two
+
+Unlike traditional colon-style cases, arrow-style cases do not fall through.
+2. Switch Expression Returning a Value
+String status = "READY";
+
+String message = switch (status) {
+
+    case "PLACED" -> "Order received";
+    case "PREPARING" -> "Food is being prepared";
+    case "READY" -> "Ready for delivery";
+    case "DELIVERED" -> "Order delivered";
+
+    default -> "Unknown status";
+};
+
+System.out.println(message);
+
+Output:
+Ready for delivery
+
+3. Multiple Case Values
+Modern switch allows multiple values to be grouped using commas.
+int day = 6;
+
+String result = switch (day) {
+
+    case 1, 2, 3, 4, 5 -> "Weekday";
+
+    case 6, 7 -> "Weekend";
+
+    default -> "Invalid day";
+};
+
+System.out.println(result);
+
+Output:
+Weekend
+
+4. The yield Keyword
+The yield keyword is used to produce a value from a block inside a switch expression.
+
+It is useful when a case requires multiple statements before producing its result.
+Syntax
+case value -> {
+
+    // Multiple statements
+
+    yield result;
+}
+
+Example
+int quantity = 5;
+int type = 1;
+
+int total = switch (type) {
+
+    case 1 -> {
+
+        int price = 100;
+
+        int amount = price * quantity;
+
+        yield amount;
+    }
+
+    case 2 -> {
+
+        int price = 200;
+
+        yield price * quantity;
+    }
+
+    default -> 0;
+};
+
+System.out.println(total);
+
+Output:
+500
+
+Difference Between yield and return
+yield	return
+Produces a value from a switch expression	Returns control from a method
+Continues execution after the switch expression	Terminates execution of the current method
+Used within switch expressions	Used within methods and appropriate lambda bodies
+
+
+Example:
+public static String getMessage(int status) {
+
+    String message = switch (status) {
+
+        case 200 -> {
+            System.out.println("Request successful");
+            yield "OK";
+        }
+
+        case 404 -> "Not Found";
+
+        default -> "Unknown";
+    };
+
+    System.out.println("Switch completed");
+
+    return message;
+}
+
+Calling getMessage(200) prints:
+Request successful
+Switch completed
+
+The method returns "OK".
+5. Exhaustiveness in Switch Expressions
+A switch expression must be exhaustive, meaning it must cover every possible selector value allowed by the applicable Java rules.
+
+Invalid:
+int day = 2;
+
+String result = switch (day) {
+
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+};
+
+This produces a compilation error because other integer values are not covered.
+
+Correct:
+String result = switch (day) {
+
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+
+    default -> "Invalid";
+};
+
+Enum Exhaustiveness
+If all enum constants are explicitly covered, a default case is not required.
+enum PaymentStatus {
+
+    PENDING,
+    SUCCESS,
+    FAILED
+}
+
+PaymentStatus status = PaymentStatus.SUCCESS;
+
+String message = switch (status) {
+
+    case PENDING -> "Payment pending";
+    case SUCCESS -> "Payment successful";
+    case FAILED -> "Payment failed";
+};
+
+All enum constants are covered.
+6. Pattern Matching for Switch — Java 21
+Pattern matching for switch became a permanent feature in Java 21.
+
+It allows switch cases to match object types, rather than only constant values.
+Object value = "Hello Java";
+
+String result = switch (value) {
+
+    case Integer i -> "Integer: " + i;
+
+    case String s -> "String: " + s;
+
+    case Double d -> "Double: " + d;
+
+    case null -> "Null value";
+
+    default -> "Unknown type";
+};
+
+System.out.println(result);
+
+Output:
+String: Hello Java
+
+Guarded Patterns
+Java 21 supports additional conditions using the when keyword.
+Object value = 100;
+
+String result = switch (value) {
+
+    case Integer i when i > 0 -> "Positive integer";
+
+    case Integer i -> "Zero or negative integer";
+
+    case String s -> "String value";
+
+    case null -> "Null value";
+
+    default -> "Unknown type";
+};
+
+System.out.println(result);
+
+Output:
+Positive integer
+
+Version compatibility: Pattern matching for switch is not a standard, non-preview feature in Java 17. Use Java 21 or later for these examples.
+Traditional vs Modern Switch
+Feature	Traditional Switch	Modern Switch
+Case syntax	case value:	case value ->
+Can return a value	Switch statement cannot	Switch expression can
+Break required	Usually needed to prevent fall-through	Not needed for arrow-style cases
+Fall-through	Supported	Not with arrow-style cases
+Multiple values	Multiple case labels	Comma-separated values
+yield	Not in standalone switch statements	Supported in switch expressions
+Exhaustiveness	Not generally required for ordinary traditional statements	Required for switch expressions
+
+
+4.4 for Loop
+A loop is a control flow statement used to execute a block of code repeatedly until a condition becomes false or execution leaves the loop.
+
+The for loop is commonly used when the number of iterations is known or when an index is required.
+Syntax
+for (initialization; condition; update) {
+
+    // Loop body
+}
+
+Components of a for Loop
+Component	Purpose
+Initialization	Initializes the loop variable
+Condition	Determines whether the next iteration should execute
+Update	Updates the loop variable after each normal iteration
+Body	Contains repeatedly executed statements
+
+
+Execution Flow
+#chatgpt-mermaid-_r_br8_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_br8_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_br8_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_br8_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_br8_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_br8_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_br8_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_br8_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_br8_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_br8_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_br8_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_br8_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_br8_ p{margin:0;}#chatgpt-mermaid-_r_br8_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_br8_ .label text,#chatgpt-mermaid-_r_br8_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .node rect,#chatgpt-mermaid-_r_br8_ .node circle,#chatgpt-mermaid-_r_br8_ .node ellipse,#chatgpt-mermaid-_r_br8_ .node polygon,#chatgpt-mermaid-_r_br8_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .rough-node .label text,#chatgpt-mermaid-_r_br8_ .node .label text,#chatgpt-mermaid-_r_br8_ .image-shape .label,#chatgpt-mermaid-_r_br8_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_br8_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .rough-node .label,#chatgpt-mermaid-_r_br8_ .node .label,#chatgpt-mermaid-_r_br8_ .image-shape .label,#chatgpt-mermaid-_r_br8_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_br8_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_br8_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_br8_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_br8_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_br8_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_br8_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_br8_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_br8_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_br8_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_br8_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_br8_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_br8_ .icon-shape,#chatgpt-mermaid-_r_br8_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_br8_ .icon-shape p,#chatgpt-mermaid-_r_br8_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_br8_ .icon-shape .label rect,#chatgpt-mermaid-_r_br8_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_br8_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_br8_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_br8_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_br8_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_br8_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_br8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_br8_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_br8_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_br8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_br8_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_br8_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_br8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_br8_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_br8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_br8_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_br8_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_br8_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_br8_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_br8_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .node rect,#chatgpt-mermaid-_r_br8_ .node circle,#chatgpt-mermaid-_r_br8_ .node ellipse,#chatgpt-mermaid-_r_br8_ .node polygon,#chatgpt-mermaid-_r_br8_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_br8_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_br8_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_br8_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_br8_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_br8_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}InitializationConditionExecute loop bodyUpdateExit loopTrueFalse
+
+
+
+
+Example: Print Numbers from 1 to 5
+public class Main {
+
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 5; i++) {
+
+            System.out.println(i);
+        }
+    }
+}
+
+Output:
+1
+2
+3
+4
+5
+
+Dry Run
+Iteration	i	Condition i <= 5	Output	Updated i
+1	1	true	1	2
+2	2	true	2	3
+3	3	true	3	4
+4	4	true	4	5
+5	5	true	5	6
+Exit	6	false	—	—
+
+
+Important Points
+- Initialization executes only once.
+- The condition is checked before every iteration.
+- The update expression executes after the body completes normally or through a continue targeting that loop.
+- If the condition is initially false, the body does not execute.
+Example 1: Reverse Iteration
+for (int i = 5; i >= 1; i--) {
+
+    System.out.println(i);
+}
+
+Output:
+5
+4
+3
+2
+1
+
+Example 2: Print Even Numbers
+for (int i = 2; i <= 10; i += 2) {
+
+    System.out.println(i);
+}
+
+Output:
+2
+4
+6
+8
+10
+
+Example 3: Sum of Natural Numbers
+int sum = 0;
+
+for (int i = 1; i <= 5; i++) {
+
+    sum += i;
+}
+
+System.out.println(sum);
+
+Dry run:
+i	Previous sum	Operation	New sum
+1	0	0 + 1	1
+2	1	1 + 2	3
+3	3	3 + 3	6
+4	6	6 + 4	10
+5	10	10 + 5	15
+
+
+Output:
+15
+
+Example 4: Iterate Through an Array
+int[] numbers = {10, 20, 30, 40, 50};
+
+for (int i = 0; i < numbers.length; i++) {
+
+    System.out.println(numbers[i]);
+}
+
+Output:
+10
+20
+30
+40
+50
+
+Array indexing starts from zero.
+Index	Value
+0	10
+1	20
+2	30
+3	40
+4	50
+
+
+Common Mistake: Off-by-One Error
+Incorrect:
+for (int i = 0; i <= numbers.length; i++) {
+
+    System.out.println(numbers[i]);
+}
+
+When i becomes 5, the program attempts to access numbers[5].
+
+Runtime exception:
+ArrayIndexOutOfBoundsException
+
+Correct:
+i < numbers.length
+
+Multiple Variables in a for Loop
+A for loop can initialize and update multiple variables.
+for (int i = 0, j = 5; i < j; i++, j--) {
+
+    System.out.println(i + " " + j);
+}
+
+Output:
+0 5
+1 4
+2 3
+
+This approach is useful in the two-pointer technique in DSA.
+Example: Reverse an Array
+int[] numbers = {1, 2, 3, 4, 5};
+
+for (int left = 0, right = numbers.length - 1;
+        left < right;
+        left++, right--) {
+
+    int temp = numbers[left];
+
+    numbers[left] = numbers[right];
+
+    numbers[right] = temp;
+}
+
+Final array:
+[5, 4, 3, 2, 1]
+
+Nested for Loop
+A nested for loop is a for loop inside another for loop.
+
+For every iteration of the outer loop, the inner loop executes according to its own condition.
+Example
+for (int i = 1; i <= 3; i++) {
+
+    for (int j = 1; j <= 2; j++) {
+
+        System.out.println("i = " + i + ", j = " + j);
+    }
+}
+
+Output:
+i = 1, j = 1
+i = 1, j = 2
+i = 2, j = 1
+i = 2, j = 2
+i = 3, j = 1
+i = 3, j = 2
+
+Dry Run
+Outer loop i	Inner loop j	Execution count
+1	1, 2	2
+2	1, 2	2
+3	1, 2	2
+Total		6
+
+
+Pattern Printing
+Square Pattern
+for (int i = 1; i <= 4; i++) {
+
+    for (int j = 1; j <= 4; j++) {
+
+        System.out.print("* ");
+    }
+
+    System.out.println();
+}
+
+Output:
+* * * *
+* * * *
+* * * *
+* * * *
+
+Right-Angled Triangle
+for (int i = 1; i <= 4; i++) {
+
+    for (int j = 1; j <= i; j++) {
+
+        System.out.print("* ");
+    }
+
+    System.out.println();
+}
+
+Output:
+*
+* *
+* * *
+* * * *
+
+Nested Loops in DSA
+For example, finding pairs of array elements:
+int[] numbers = {1, 2, 3, 4};
+
+for (int i = 0; i < numbers.length; i++) {
+
+    for (int j = i + 1; j < numbers.length; j++) {
+
+        System.out.println(numbers[i] + ", " + numbers[j]);
+    }
+}
+
+Output:
+1, 2
+1, 3
+1, 4
+2, 3
+2, 4
+3, 4
+
+For an array containing n elements, the number of unique index pairs is:
+\[
+\frac{n(n-1)}{2}
+\]
+Time complexity: O(n²)
+
+This is the foundation of many brute-force approaches, such as the Two Sum problem.
+Infinite for Loop
+All three components of a for loop are optional.
+for (;;) {
+
+    System.out.println("Running");
+}
+
+When the condition is omitted, it behaves as though the condition is true.
+
+The loop continues until control leaves through something such as a break, return, exception or external termination.
+Controlled Infinite Loop
+int i = 1;
+
+for (;;) {
+
+    if (i > 5) {
+        break;
+    }
+
+    System.out.println(i);
+
+    i++;
+}
+
+Output:
+1
+2
+3
+4
+5
+
+4.5 while Loop
+The while loop repeatedly executes a block of code while its condition remains true.
+
+It is commonly used when the number of iterations is not known beforehand.
+
+The while loop is an entry-controlled loop because its condition is checked before executing the body.
+Syntax
+while (condition) {
+
+    // Loop body
+}
+
+Execution Flow
+#chatgpt-mermaid-_r_bta_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_bta_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_bta_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_bta_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_bta_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_bta_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_bta_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_bta_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_bta_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_bta_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bta_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bta_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_bta_ p{margin:0;}#chatgpt-mermaid-_r_bta_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_bta_ .label text,#chatgpt-mermaid-_r_bta_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .node rect,#chatgpt-mermaid-_r_bta_ .node circle,#chatgpt-mermaid-_r_bta_ .node ellipse,#chatgpt-mermaid-_r_bta_ .node polygon,#chatgpt-mermaid-_r_bta_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .rough-node .label text,#chatgpt-mermaid-_r_bta_ .node .label text,#chatgpt-mermaid-_r_bta_ .image-shape .label,#chatgpt-mermaid-_r_bta_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_bta_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .rough-node .label,#chatgpt-mermaid-_r_bta_ .node .label,#chatgpt-mermaid-_r_bta_ .image-shape .label,#chatgpt-mermaid-_r_bta_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_bta_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_bta_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bta_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bta_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_bta_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_bta_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bta_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bta_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_bta_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_bta_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_bta_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_bta_ .icon-shape,#chatgpt-mermaid-_r_bta_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_bta_ .icon-shape p,#chatgpt-mermaid-_r_bta_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_bta_ .icon-shape .label rect,#chatgpt-mermaid-_r_bta_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_bta_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_bta_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_bta_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_bta_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_bta_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_bta_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bta_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_bta_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_bta_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bta_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_bta_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_bta_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bta_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_bta_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_bta_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_bta_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_bta_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_bta_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_bta_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .node rect,#chatgpt-mermaid-_r_bta_ .node circle,#chatgpt-mermaid-_r_bta_ .node ellipse,#chatgpt-mermaid-_r_bta_ .node polygon,#chatgpt-mermaid-_r_bta_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_bta_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_bta_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_bta_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_bta_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_bta_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}StartConditionExecute loop bodyExit loopTrueFalse
+
+
+
+
+Example
+int i = 1;
+
+while (i <= 5) {
+
+    System.out.println(i);
+
+    i++;
+}
+
+Output:
+1
+2
+3
+4
+5
+
+for Loop vs while Loop Structure
+for Loop
+for (int i = 1; i <= 5; i++) {
+
+    System.out.println(i);
+}
+
+while Loop
+int i = 1;
+
+while (i <= 5) {
+
+    System.out.println(i);
+
+    i++;
+}
+
+Both programs produce the same result.
+
+However, in a while loop:
+- Initialization is usually placed before the loop.
+- The condition is placed inside the loop declaration.
+- The update is usually performed within the body.
+Example 1: Count Digits in a Number
+int number = 12345;
+int count = 0;
+
+while (number != 0) {
+
+    number /= 10;
+
+    count++;
+}
+
+System.out.println(count);
+
+Dry Run
+Iteration	Previous number	Updated number	Count
+1	12345	1234	1
+2	1234	123	2
+3	123	12	3
+4	12	1	4
+5	1	0	5
+
+
+Output:
+5
+
+For an input of zero, handle it separately because zero contains one digit.
+int count = number == 0 ? 1 : 0;
+
+Example 2: Reverse a Number
+int number = 1234;
+int reverse = 0;
+
+while (number != 0) {
+
+    int digit = number % 10;
+
+    reverse = reverse * 10 + digit;
+
+    number /= 10;
+}
+
+System.out.println(reverse);
+
+Dry Run
+Iteration	Number	Digit	Reverse	Updated number
+1	1234	4	4	123
+2	123	3	43	12
+3	12	2	432	1
+4	1	1	4321	0
+
+
+Output:
+4321
+
+This is the basic logic used for integer reversal. A complete solution for arbitrary int values must also handle overflow.
+Example 3: Palindrome Number
+A palindrome reads the same forward and backward.
+
+Examples:
+121
+1331
+12321
+
+int number = 121;
+int original = number;
+int reverse = 0;
+
+while (number != 0) {
+
+    int digit = number % 10;
+
+    reverse = reverse * 10 + digit;
+
+    number /= 10;
+}
+
+if (original == reverse) {
+
+    System.out.println("Palindrome");
+
+} else {
+
+    System.out.println("Not a palindrome");
+}
+
+Output:
+Palindrome
+
+This demonstrates the basic approach for non-negative numbers whose reversal fits within the integer range.
+Example 4: Retry Mechanism
+A bounded retry mechanism is commonly used in backend applications.
+int attempts = 0;
+int maxAttempts = 3;
+
+boolean successful = false;
+
+while (!successful && attempts < maxAttempts) {
+
+    attempts++;
+
+    System.out.println("Attempt: " + attempts);
+
+    if (attempts == 2) {
+        successful = true;
+    }
+}
+
+System.out.println("Successful: " + successful);
+
+Output:
+Attempt: 1
+Attempt: 2
+Successful: true
+
+The loop continues until the operation succeeds or the maximum attempt count is reached.
+
+In real microservices, retry logic should also account for transient failures, delays, timeouts and whether repeating an operation is safe.
+Infinite while Loop
+while (true) {
+
+    System.out.println("Application running");
+}
+
+Infinite loops can be intentional in applications that continuously process work. However, an unbounded loop without waiting or termination conditions may consume excessive CPU.
+Common Mistake: Missing Update
+int i = 1;
+
+while (i <= 5) {
+
+    System.out.println(i);
+}
+
+Because i is never updated, the condition remains true indefinitely.
+
+Correct:
+int i = 1;
+
+while (i <= 5) {
+
+    System.out.println(i);
+
+    i++;
+}
+
+4.6 do-while Loop
+The do-while loop executes its body first and checks the condition afterward.
+
+It is called an exit-controlled loop.
+
+The body of a do-while loop begins execution at least once, even if the condition is initially false.
+Syntax
+do {
+
+    // Loop body
+
+} while (condition);
+
+Important: A semicolon is required after the while condition.
+Execution Flow
+#chatgpt-mermaid-_r_c05_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_c05_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c05_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c05_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_c05_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_c05_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_c05_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_c05_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_c05_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_c05_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c05_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c05_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_c05_ p{margin:0;}#chatgpt-mermaid-_r_c05_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_c05_ .label text,#chatgpt-mermaid-_r_c05_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .node rect,#chatgpt-mermaid-_r_c05_ .node circle,#chatgpt-mermaid-_r_c05_ .node ellipse,#chatgpt-mermaid-_r_c05_ .node polygon,#chatgpt-mermaid-_r_c05_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .rough-node .label text,#chatgpt-mermaid-_r_c05_ .node .label text,#chatgpt-mermaid-_r_c05_ .image-shape .label,#chatgpt-mermaid-_r_c05_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_c05_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .rough-node .label,#chatgpt-mermaid-_r_c05_ .node .label,#chatgpt-mermaid-_r_c05_ .image-shape .label,#chatgpt-mermaid-_r_c05_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_c05_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_c05_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c05_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c05_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_c05_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c05_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c05_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c05_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_c05_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_c05_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c05_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_c05_ .icon-shape,#chatgpt-mermaid-_r_c05_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c05_ .icon-shape p,#chatgpt-mermaid-_r_c05_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_c05_ .icon-shape .label rect,#chatgpt-mermaid-_r_c05_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c05_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_c05_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_c05_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_c05_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_c05_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_c05_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c05_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_c05_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_c05_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c05_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_c05_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_c05_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c05_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_c05_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c05_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c05_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c05_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_c05_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_c05_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .node rect,#chatgpt-mermaid-_r_c05_ .node circle,#chatgpt-mermaid-_r_c05_ .node ellipse,#chatgpt-mermaid-_r_c05_ .node polygon,#chatgpt-mermaid-_r_c05_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c05_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_c05_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_c05_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_c05_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c05_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}StartExecute loop bodyConditionExit loopTrueFalse
+
+
+
+
+Example
+int i = 1;
+
+do {
+
+    System.out.println(i);
+
+    i++;
+
+} while (i <= 5);
+
+Output:
+1
+2
+3
+4
+5
+
+while vs do-while
+while Loop
+int i = 10;
+
+while (i < 5) {
+
+    System.out.println(i);
+
+    i++;
+}
+
+Output:
+No output
+
+do-while Loop
+int i = 10;
+
+do {
+
+    System.out.println(i);
+
+    i++;
+
+} while (i < 5);
+
+Output:
+10
+
+The body executes before the condition is checked.
+Example: Menu-Driven Application
+A do-while loop is useful when a menu must be displayed at least once.
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        int choice;
+
+        do {
+
+            System.out.println("1. View Menu");
+            System.out.println("2. Place Order");
+            System.out.println("3. Exit");
+
+            System.out.print("Enter choice: ");
+
+            choice = scanner.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("Displaying menu");
+                    break;
+
+                case 2:
+                    System.out.println("Placing order");
+                    break;
+
+                case 3:
+                    System.out.println("Exiting application");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+
+        } while (choice != 3);
+
+        scanner.close();
+    }
+}
+
+Sample output:
+1. View Menu
+2. Place Order
+3. Exit
+Enter choice: 1
+
+Displaying menu
+
+1. View Menu
+2. Place Order
+3. Exit
+Enter choice: 3
+
+Exiting application
+
+The menu is displayed repeatedly until the user selects the exit option.
+Example: Count Digits Using do-while
+int number = 0;
+int count = 0;
+
+do {
+
+    number /= 10;
+
+    count++;
+
+} while (number != 0);
+
+System.out.println(count);
+
+Output:
+1
+
+Unlike the earlier while-loop implementation, this naturally handles zero as a one-digit number.
+Use Cases
+- Menu-driven console applications
+- Input validation
+- Operations that must be attempted at least once
+- Repeated user interactions
+- Post-condition processing
+Comparison of for, while and do-while
+Feature	for	while	do-while
+Loop type	Entry-controlled	Entry-controlled	Exit-controlled
+Condition checked	Before execution	Before execution	After execution
+Minimum body executions	0	0	1
+Best suited for	Known iterations, indexing	Condition-based repetition	At least one execution
+Initialization	Usually in loop header	Usually before loop	Usually before loop
+Update	Usually in loop header	Usually inside body	Usually inside body
+
+
+4.7 Enhanced for Loop
+The enhanced for loop, also known as the for-each loop, was introduced in Java 5.
+
+It provides a simplified way to iterate over arrays and objects implementing the Iterable interface, including many Java collections.
+Syntax
+for (dataType variable : arrayOrIterable) {
+
+    // Loop body
+}
+
+Component	Purpose
+dataType	Type of each element
+variable	Holds the current element
+:	Separates loop variable and source
+arrayOrIterable	The collection or array being traversed
+
+
+Example: Array Iteration
+int[] numbers = {10, 20, 30, 40, 50};
+
+for (int number : numbers) {
+
+    System.out.println(number);
+}
+
+Output:
+10
+20
+30
+40
+50
+
+Traditional for vs Enhanced for
+Traditional for
+for (int i = 0; i < numbers.length; i++) {
+
+    System.out.println(numbers[i]);
+}
+
+Enhanced for
+for (int number : numbers) {
+
+    System.out.println(number);
+}
+
+The enhanced loop removes the need for explicit indexing.
+Example: Sum of Array Elements
+int[] numbers = {10, 20, 30, 40};
+
+int sum = 0;
+
+for (int number : numbers) {
+
+    sum += number;
+}
+
+System.out.println(sum);
+
+Output:
+100
+
+Example: ArrayList
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Venu");
+        names.add("Rahul");
+        names.add("Arjun");
+
+        for (String name : names) {
+
+            System.out.println(name);
+        }
+    }
+}
+
+Output:
+Venu
+Rahul
+Arjun
+
+Example: HashMap Iteration
+A HashMap itself does not implement Iterable.
+
+However, its key set, values collection and entry set can be traversed using enhanced for loops.
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        HashMap<Integer, Integer> frequency = new HashMap<>();
+
+        frequency.put(1, 2);
+        frequency.put(2, 3);
+        frequency.put(3, 1);
+
+        for (Map.Entry<Integer, Integer> entry
+                : frequency.entrySet()) {
+
+            System.out.println(
+                entry.getKey() + " = " + entry.getValue()
+            );
+        }
+    }
+}
+
+Possible output:
+1 = 2
+2 = 3
+3 = 1
+
+A HashMap does not guarantee iteration order.
+Iterating Over a Two-Dimensional Array
+int[][] matrix = {
+
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+
+for (int[] row : matrix) {
+
+    for (int number : row) {
+
+        System.out.print(number + " ");
+    }
+
+    System.out.println();
+}
+
+Output:
+1 2 3
+4 5 6
+7 8 9
+
+Internal Working of Enhanced for
+For an array, an enhanced for loop works conceptually like an index-based traversal.
+for (int number : numbers) {
+
+    System.out.println(number);
+}
+
+Conceptually equivalent to:
+for (int i = 0; i < numbers.length; i++) {
+
+    int number = numbers[i];
+
+    System.out.println(number);
+}
+
+For an Iterable, Java uses an iterator internally.
+for (String name : names) {
+
+    System.out.println(name);
+}
+
+Conceptually equivalent to:
+import java.util.Iterator;
+
+Iterator<String> iterator = names.iterator();
+
+while (iterator.hasNext()) {
+
+    String name = iterator.next();
+
+    System.out.println(name);
+}
+
+Can Enhanced for Modify Array Elements?
+Consider the following example:
+int[] numbers = {10, 20, 30};
+
+for (int number : numbers) {
+
+    number = number * 2;
+}
+
+for (int number : numbers) {
+
+    System.out.println(number);
+}
+
+Output:
+10
+20
+30
+
+Why Are the Original Values Unchanged?
+The loop variable receives a copy of each primitive value.
+
+Changing the loop variable does not change the corresponding array element.
+
+To modify the original array, use an index-based loop.
+for (int i = 0; i < numbers.length; i++) {
+
+    numbers[i] = numbers[i] * 2;
+}
+
+Final array:
+[20, 40, 60]
+
+Modifying Objects Through Enhanced for
+When iterating over an array of objects, the loop variable receives a copy of the object reference.
+class Employee {
+
+    String name;
+
+    Employee(String name) {
+
+        this.name = name;
+    }
+}
+
+Employee[] employees = {
+
+    new Employee("Venu"),
+    new Employee("Rahul")
+};
+
+for (Employee employee : employees) {
+
+    employee.name = "Updated";
+}
+
+for (Employee employee : employees) {
+
+    System.out.println(employee.name);
+}
+
+Output:
+Updated
+Updated
+
+The object itself can be modified through the copied reference.
+
+However, reassigning the loop variable does not replace the object in the original array.
+for (Employee employee : employees) {
+
+    employee = new Employee("New Employee");
+}
+
+The array still contains its original object references.
+Removing Elements During Enhanced for
+Consider an ArrayList:
+ArrayList<Integer> numbers = new ArrayList<>();
+
+numbers.add(10);
+numbers.add(20);
+numbers.add(30);
+numbers.add(40);
+
+for (Integer number : numbers) {
+
+    if (number == 20) {
+
+        numbers.remove(number);
+    }
+}
+
+Structurally modifying an ordinary list during enhanced for traversal can cause:
+ConcurrentModificationException
+
+A safer alternative is to use removeIf():
+numbers.removeIf(number -> number == 20);
+
+Or use the iterator's supported remove operation:
+Iterator<Integer> iterator = numbers.iterator();
+
+while (iterator.hasNext()) {
+
+    if (iterator.next() == 20) {
+
+        iterator.remove();
+    }
+}
+
+Advantages of Enhanced for
+- Simple syntax.
+- Improved readability.
+- No explicit index management.
+- Reduces common indexing errors.
+- Supports arrays and Iterable collections.
+Limitations of Enhanced for
+- Does not directly provide the current index.
+- Does not directly support reverse iteration.
+- Cannot replace array elements by reassigning the loop variable.
+- Does not directly support custom iteration steps.
+- Structural collection modification can cause issues.
+Traditional for vs Enhanced for
+Feature	Traditional for	Enhanced for
+Index access	Yes	Not directly
+Reverse iteration	Yes	Not directly
+Custom step size	Yes	No
+Modify array elements by index	Yes	No
+Syntax	More explicit	More concise
+Best suited for	Index-based algorithms	Sequential element traversal
+
+
+Interview note: Enhanced for is not inherently faster than traditional for. Performance depends on the underlying data structure and traversal method.
+4.8 break, continue and return
+These statements transfer execution control from its normal sequential order.
+Statement	Purpose
+break	Terminates a loop, switch or supported labeled statement
+continue	Skips the remaining statements in the current loop iteration
+return	Terminates execution of the current method, optionally returning a value
+
+
+1. break Statement
+The break statement immediately terminates the nearest enclosing loop or switch statement when used without a label.
+
+Execution continues with the statement following that loop or switch.
+Syntax
+break;
+
+Example
+for (int i = 1; i <= 10; i++) {
+
+    if (i == 5) {
+
+        break;
+    }
+
+    System.out.println(i);
+}
+
+System.out.println("Loop completed");
+
+Output:
+1
+2
+3
+4
+Loop completed
+
+Execution Flow
+#chatgpt-mermaid-_r_c6f_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_c6f_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c6f_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c6f_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_c6f_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_c6f_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_c6f_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_c6f_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_c6f_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_c6f_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c6f_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c6f_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_c6f_ p{margin:0;}#chatgpt-mermaid-_r_c6f_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_c6f_ .label text,#chatgpt-mermaid-_r_c6f_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .node rect,#chatgpt-mermaid-_r_c6f_ .node circle,#chatgpt-mermaid-_r_c6f_ .node ellipse,#chatgpt-mermaid-_r_c6f_ .node polygon,#chatgpt-mermaid-_r_c6f_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .rough-node .label text,#chatgpt-mermaid-_r_c6f_ .node .label text,#chatgpt-mermaid-_r_c6f_ .image-shape .label,#chatgpt-mermaid-_r_c6f_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_c6f_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .rough-node .label,#chatgpt-mermaid-_r_c6f_ .node .label,#chatgpt-mermaid-_r_c6f_ .image-shape .label,#chatgpt-mermaid-_r_c6f_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_c6f_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_c6f_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c6f_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c6f_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_c6f_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c6f_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c6f_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c6f_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_c6f_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_c6f_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c6f_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_c6f_ .icon-shape,#chatgpt-mermaid-_r_c6f_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c6f_ .icon-shape p,#chatgpt-mermaid-_r_c6f_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_c6f_ .icon-shape .label rect,#chatgpt-mermaid-_r_c6f_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c6f_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_c6f_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_c6f_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_c6f_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_c6f_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_c6f_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_c6f_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_c6f_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c6f_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_c6f_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c6f_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c6f_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c6f_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_c6f_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_c6f_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .node rect,#chatgpt-mermaid-_r_c6f_ .node circle,#chatgpt-mermaid-_r_c6f_ .node ellipse,#chatgpt-mermaid-_r_c6f_ .node polygon,#chatgpt-mermaid-_r_c6f_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c6f_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_c6f_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_c6f_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_c6f_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c6f_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Loop conditionBreak conditionExit loopExecute remaining bodyNext iterationTrueTrueFalseFalse
+
+
+
+
+Real-World Example: Find an Element in an Array
+int[] numbers = {10, 20, 30, 40, 50};
+
+int target = 30;
+
+int index = -1;
+
+for (int i = 0; i < numbers.length; i++) {
+
+    if (numbers[i] == target) {
+
+        index = i;
+
+        break;
+    }
+}
+
+System.out.println(index);
+
+Output:
+2
+
+Once the target is found, there is no need to continue searching.
+
+This approach is called linear search.
+- Best-case time complexity: O(1)
+- Worst-case time complexity: O(n)
+break in Nested Loops
+An unlabeled break exits only the nearest enclosing loop.
+for (int i = 1; i <= 3; i++) {
+
+    for (int j = 1; j <= 3; j++) {
+
+        if (j == 2) {
+
+            break;
+        }
+
+        System.out.println(i + " " + j);
+    }
+}
+
+Output:
+1 1
+2 1
+3 1
+
+The inner loop terminates when j == 2, but the outer loop continues.
+Labeled break
+A labeled break allows execution to leave a specifically labeled enclosing statement, including an outer loop.
+Syntax
+labelName:
+for (...) {
+
+    for (...) {
+
+        break labelName;
+    }
+}
+
+Example
+outerLoop:
+for (int i = 1; i <= 3; i++) {
+
+    for (int j = 1; j <= 3; j++) {
+
+        if (i == 2 && j == 2) {
+
+            break outerLoop;
+        }
+
+        System.out.println(i + " " + j);
+    }
+}
+
+System.out.println("All loops completed");
+
+Output:
+1 1
+1 2
+1 3
+2 1
+All loops completed
+
+Both loops terminate when the specified condition becomes true.
+Real-World Example: Search a Matrix
+int[][] matrix = {
+
+    {10, 20, 30},
+    {40, 50, 60},
+    {70, 80, 90}
+};
+
+int target = 50;
+
+search:
+for (int i = 0; i < matrix.length; i++) {
+
+    for (int j = 0; j < matrix[i].length; j++) {
+
+        if (matrix[i][j] == target) {
+
+            System.out.println("Found at: " + i + ", " + j);
+
+            break search;
+        }
+    }
+}
+
+Output:
+Found at: 1, 1
+
+2. continue Statement
+The continue statement skips the remaining statements in the current iteration and proceeds toward the next iteration of the loop.
+
+Unlike break, it does not terminate the entire loop.
+Syntax
+continue;
+
+Example
+for (int i = 1; i <= 5; i++) {
+
+    if (i == 3) {
+
+        continue;
+    }
+
+    System.out.println(i);
+}
+
+Output:
+1
+2
+4
+5
+
+The iteration where i == 3 is skipped.
+Execution Flow
+#chatgpt-mermaid-_r_c8d_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_c8d_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c8d_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_c8d_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_c8d_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_c8d_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_c8d_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_c8d_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_c8d_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_c8d_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c8d_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c8d_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_c8d_ p{margin:0;}#chatgpt-mermaid-_r_c8d_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_c8d_ .label text,#chatgpt-mermaid-_r_c8d_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .node rect,#chatgpt-mermaid-_r_c8d_ .node circle,#chatgpt-mermaid-_r_c8d_ .node ellipse,#chatgpt-mermaid-_r_c8d_ .node polygon,#chatgpt-mermaid-_r_c8d_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .rough-node .label text,#chatgpt-mermaid-_r_c8d_ .node .label text,#chatgpt-mermaid-_r_c8d_ .image-shape .label,#chatgpt-mermaid-_r_c8d_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_c8d_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .rough-node .label,#chatgpt-mermaid-_r_c8d_ .node .label,#chatgpt-mermaid-_r_c8d_ .image-shape .label,#chatgpt-mermaid-_r_c8d_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_c8d_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_c8d_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c8d_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c8d_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_c8d_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c8d_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c8d_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c8d_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_c8d_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_c8d_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_c8d_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_c8d_ .icon-shape,#chatgpt-mermaid-_r_c8d_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_c8d_ .icon-shape p,#chatgpt-mermaid-_r_c8d_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_c8d_ .icon-shape .label rect,#chatgpt-mermaid-_r_c8d_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_c8d_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_c8d_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_c8d_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_c8d_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_c8d_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_c8d_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_c8d_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_c8d_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c8d_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_c8d_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_c8d_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c8d_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_c8d_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_c8d_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_c8d_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .node rect,#chatgpt-mermaid-_r_c8d_ .node circle,#chatgpt-mermaid-_r_c8d_ .node ellipse,#chatgpt-mermaid-_r_c8d_ .node polygon,#chatgpt-mermaid-_r_c8d_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_c8d_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_c8d_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_c8d_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_c8d_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_c8d_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Loop conditionContinue conditionProceed to next iterationExecute remaining bodyExit loopTrueTrueFalseFalse
+
+
+
+
+Example: Print Only Odd Numbers
+for (int i = 1; i <= 10; i++) {
+
+    if (i % 2 == 0) {
+
+        continue;
+    }
+
+    System.out.println(i);
+}
+
+Output:
+1
+3
+5
+7
+9
+
+continue in Different Loops
+Loop	After continue
+for	Executes update expression and checks condition
+while	Rechecks condition
+do-while	Checks condition at the end
+Enhanced for	Proceeds toward the next element
+
+
+Common Mistake: continue in while Loop
+int i = 0;
+
+while (i < 5) {
+
+    if (i == 2) {
+
+        continue;
+    }
+
+    System.out.println(i);
+
+    i++;
+}
+
+This creates an infinite loop when i reaches 2 because the increment statement is never executed again.
+
+Correct approach:
+int i = 0;
+
+while (i < 5) {
+
+    if (i == 2) {
+
+        i++;
+
+        continue;
+    }
+
+    System.out.println(i);
+
+    i++;
+}
+
+Output:
+0
+1
+3
+4
+
+Labeled continue
+Labeled continue skips the remaining execution of the specified enclosing loop iteration.
+outerLoop:
+for (int i = 1; i <= 3; i++) {
+
+    for (int j = 1; j <= 3; j++) {
+
+        if (j == 2) {
+
+            continue outerLoop;
+        }
+
+        System.out.println(i + " " + j);
+    }
+}
+
+Output:
+1 1
+2 1
+3 1
+
+When j == 2, execution proceeds to the next iteration of the outer loop.
+Real-World Example: Skip Invalid Records
+String[] names = {"Venu", null, "Rahul", "", "Arjun"};
+
+for (String name : names) {
+
+    if (name == null || name.isEmpty()) {
+
+        continue;
+    }
+
+    System.out.println("Processing: " + name);
+}
+
+Output:
+Processing: Venu
+Processing: Rahul
+Processing: Arjun
+
+This pattern is useful when processing batches of records or events.
+3. return Statement
+The return statement terminates execution of the current method and transfers control back to the caller.
+
+A return statement can optionally return a value, depending on the method's declared return type.
+Types of Return Statements
+Return Without a Value
+Used in methods declared with void.
+return;
+
+Example:
+public static void validateAge(int age) {
+
+    if (age < 18) {
+
+        System.out.println("Not eligible");
+
+        return;
+    }
+
+    System.out.println("Eligible");
+}
+
+Calling:
+validateAge(15);
+
+Output:
+Not eligible
+
+The method terminates before reaching the second print statement.
+Return With a Value
+Used in methods that declare a non-void return type.
+return value;
+
+Example:
+public static int add(int a, int b) {
+
+    return a + b;
+}
+
+Calling:
+int result = add(10, 20);
+
+System.out.println(result);
+
+Output:
+30
+
+return Inside a Loop
+When a return statement executes inside a loop, it terminates the entire method, not just the loop.
+public static void display() {
+
+    for (int i = 1; i <= 5; i++) {
+
+        if (i == 3) {
+
+            return;
+        }
+
+        System.out.println(i);
+    }
+
+    System.out.println("Loop completed");
+}
+
+Output:
+1
+2
+
+The statement after the loop is not executed because the entire method has returned.
+Example: Linear Search Using return
+public static int search(int[] numbers, int target) {
+
+    for (int i = 0; i < numbers.length; i++) {
+
+        if (numbers[i] == target) {
+
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+Calling:
+int[] numbers = {10, 20, 30, 40, 50};
+
+System.out.println(search(numbers, 30));
+
+System.out.println(search(numbers, 100));
+
+Output:
+2
+-1
+
+If the element is found, the method returns its index immediately. Otherwise, it returns -1.
+
+This pattern is extensively used in LeetCode solutions.
+Early Return and Guard Clauses
+An early return is a programming technique that terminates a method immediately when a particular condition is satisfied.
+Without Early Return
+public static String validateOrder(int quantity) {
+
+    if (quantity > 0) {
+
+        return "Valid order";
+
+    } else {
+
+        return "Invalid quantity";
+    }
+}
+
+With Early Return
+public static String validateOrder(int quantity) {
+
+    if (quantity <= 0) {
+
+        return "Invalid quantity";
+    }
+
+    return "Valid order";
+}
+
+Early returns help reduce unnecessary nesting.
+Real-World Backend Example
+public static String processOrder(
+        boolean restaurantOpen,
+        boolean stockAvailable,
+        boolean paymentCompleted) {
+
+    if (!restaurantOpen) {
+
+        return "Restaurant is closed";
+    }
+
+    if (!stockAvailable) {
+
+        return "Item is unavailable";
+    }
+
+    if (!paymentCompleted) {
+
+        return "Payment pending";
+    }
+
+    return "Order confirmed";
+}
+
+This pattern is commonly known as using guard clauses. It improves readability in service-layer validation logic.
+Return Type Compatibility
+The returned expression must be compatible with the declared method return type.
+
+Incorrect:
+public static int getNumber() {
+
+    return "Java";
+}
+
+Compilation error because a String cannot be returned from a method declared to return int.
+
+Correct:
+public static int getNumber() {
+
+    return 100;
+}
+
+Missing Return Statement
+Incorrect:
+public static int getNumber(int value) {
+
+    if (value > 0) {
+
+        return value;
+    }
+}
+
+Compilation error:
+missing return statement
+
+The method can complete normally without returning a value when value <= 0.
+
+Correct:
+public static int getNumber(int value) {
+
+    if (value > 0) {
+
+        return value;
+    }
+
+    return 0;
+}
+
+Unreachable Code
+Statements placed directly after an unconditional return are unreachable.
+public static void display() {
+
+    return;
+
+    System.out.println("Hello");
+}
+
+Compilation error:
+unreachable statement
+
+The same principle applies to statements directly following an unconditional break or continue within the relevant block.
+Does return Skip the finally Block?
+No. When execution leaves a try or catch block through a return statement, its associated finally block normally executes before the method returns.
+public static int getValue() {
+
+    try {
+
+        return 10;
+
+    } finally {
+
+        System.out.println("Finally executed");
+    }
+}
+
+Calling:
+System.out.println(getValue());
+
+Output:
+Finally executed
+10
+
+Avoid returning values from a finally block because doing so can override earlier return values or suppress exceptions.
+
+We will discuss this further in the Exception Handling chapter.
+break vs continue vs return
+Consider a loop running from 1 to 5, where the control statement executes when the value reaches 3.
+Feature	break	continue	return
+Terminates current iteration	Yes	Yes	Yes
+Terminates entire loop	Yes	No	Yes, by leaving the method
+Terminates current method	No	No	Yes
+Can be labeled	Yes	Yes	No
+Can return a value	No	No	Yes
+Supported in switch	Yes, where applicable	Only when targeting an enclosing loop	Yes, where applicable
+
+
+Combined Example
+public static void process() {
+
+    for (int i = 1; i <= 5; i++) {
+
+        if (i == 3) {
+
+            break;
+        }
+
+        System.out.println(i);
+    }
+
+    System.out.println("Method continues");
+}
+
+Using break:
+1
+2
+Method continues
+
+Replacing break with continue:
+1
+2
+4
+5
+Method continues
+
+Replacing break with return:
+1
+2
+
+Chapter 4 — Loops and Time Complexity
+Since you are learning DSA alongside Core Java, understanding loop complexity is important.
+Loop structure	Time complexity
+for (int i = 0; i < n; i++)	O(n)
+for (int i = 0; i < n; i += 2)	O(n)
+for (long i = 1; i < n; i *= 2)	O(log n)
+while (n > 0) { n /= 2; }	O(log n)
+Two consecutive loops of size n	O(n)
+Two nested loops of size n	O(n²)
+Three nested loops of size n	O(n³)
+Outer loop of size n, inner loop of size m	O(n × m)
+
+
+These complexities assume constant work inside the loop body and independent iteration bounds where stated.
+O(n) — Linear Complexity
+for (int i = 0; i < n; i++) {
+
+    System.out.println(i);
+}
+
+For n = 5, the loop executes 5 times.
+O(n²) — Quadratic Complexity
+for (int i = 0; i < n; i++) {
+
+    for (int j = 0; j < n; j++) {
+
+        System.out.println(i + " " + j);
+    }
+}
+
+For n = 5, the inner statement executes 25 times.
+O(log n) — Logarithmic Complexity
+int n = 16;
+
+while (n > 1) {
+
+    n /= 2;
+}
+
+Iteration	Previous value	Updated value
+1	16	8
+2	8	4
+3	4	2
+4	2	1
+
+
+The input is reduced by half during every iteration.
+
+This concept is particularly important in binary search.
+Consecutive Loops vs Nested Loops
+Consecutive Loops
+for (int i = 0; i < n; i++) {
+    // Operation
+}
+
+for (int j = 0; j < n; j++) {
+    // Operation
+}
+
+\[
+O(n+n)=O(n)
+\]
+Nested Loops
+for (int i = 0; i < n; i++) {
+
+    for (int j = 0; j < n; j++) {
+        // Operation
+    }
+}
+
+\[
+O(n \times n)=O(n^2)
+\]
+Important: Not every nested loop has O(n²) complexity. The complexity depends on how many times each loop executes.
+Chapter 4 — Important Interview Questions
+Decision-Making Statements
+No.	Question
+1	What are control flow statements in Java?
+2	What are the different categories of control flow statements?
+3	What is the difference between if and if-else?
+4	What is a nested if statement?
+5	What is the difference between multiple if statements and an if-else-if ladder?
+6	What is the dangling else problem?
+7	Can we use an integer directly as an if condition?
+8	What is a switch statement?
+9	Which data types are supported by a traditional switch?
+10	Can we use String in a switch statement?
+11	What is fall-through behavior?
+12	Is the default case mandatory in a traditional switch statement?
+13	Can a switch contain duplicate case values?
+14	What happens when a traditional String switch receives null?
+15	What is the difference between if-else and switch?
+
+
+Modern Switch
+No.	Question
+16	What is a switch expression?
+17	In which Java version did switch expressions become permanent?
+18	What is the difference between case: and case ->?
+19	What is the purpose of the yield keyword?
+20	What is the difference between yield and return?
+21	What does switch expression exhaustiveness mean?
+22	Can a modern switch case contain multiple values?
+23	What is pattern matching for switch?
+
+
+Looping Statements
+No.	Question
+24	What is a loop?
+25	What is the difference between for and while loops?
+26	What is an entry-controlled loop?
+27	What is an exit-controlled loop?
+28	Which loop executes its body at least once?
+29	Can we omit all three expressions in a for loop?
+30	What is an infinite loop?
+31	Can a for loop contain multiple variables?
+32	What is a nested loop?
+33	What is an enhanced for loop?
+34	Can an enhanced for loop directly access array indexes?
+35	How does enhanced for work internally?
+36	Can we modify an array by reassigning its enhanced for loop variable?
+37	What causes ConcurrentModificationException during collection traversal?
+
+
+Jump Statements
+No.	Question
+38	What is the difference between break and continue?
+39	What is a labeled break?
+40	What is a labeled continue?
+41	Does break terminate all nested loops?
+42	What happens when return is used inside a loop?
+43	What is an early return?
+44	What are guard clauses?
+45	Can a void method contain a return statement?
+46	What is unreachable code?
+47	Does the finally block execute when try contains return?
+
+
+Chapter 4 — Coding Interview Questions
+Try predicting the output before checking the answer.
+Question 1
+int x = 10;
+
+if (x > 5) {
+    System.out.println("A");
+}
+
+if (x > 8) {
+    System.out.println("B");
+}
+
+Answer:
+A
+B
+
+Question 2
+int x = 10;
+
+if (x > 5) {
+    System.out.println("A");
+} else if (x > 8) {
+    System.out.println("B");
+}
+
+Answer:
+A
+
+Question 3
+int x = 2;
+
+switch (x) {
+
+    case 1:
+        System.out.print("A");
+
+    case 2:
+        System.out.print("B");
+
+    case 3:
+        System.out.print("C");
+
+    default:
+        System.out.print("D");
+}
+
+Answer: BCD
+
+Reason: Fall-through behavior.
+Question 4
+for (int i = 0; i < 5; i += 2) {
+
+    System.out.print(i + " ");
+}
+
+Answer: 0 2 4
+Question 5
+int i = 5;
+
+while (i < 5) {
+
+    System.out.println(i);
+}
+
+Answer: No output.
+Question 6
+int i = 5;
+
+do {
+
+    System.out.println(i);
+
+} while (i < 5);
+
+Answer: 5
+Question 7
+for (int i = 1; i <= 5; i++) {
+
+    if (i == 3) {
+        break;
+    }
+
+    System.out.print(i + " ");
+}
+
+Answer: 1 2
+Question 8
+for (int i = 1; i <= 5; i++) {
+
+    if (i == 3) {
+        continue;
+    }
+
+    System.out.print(i + " ");
+}
+
+Answer: 1 2 4 5
+Question 9
+int count = 0;
+
+for (int i = 0; i < 3; i++) {
+
+    for (int j = 0; j < 4; j++) {
+
+        count++;
+    }
+}
+
+System.out.println(count);
+
+Answer: 12
+Question 10
+int[] numbers = {1, 2, 3};
+
+for (int number : numbers) {
+
+    number *= 2;
+}
+
+System.out.println(numbers[0]);
+
+Answer: 1
+Question 11
+int i = 0;
+
+for (; i < 3;) {
+
+    System.out.print(i + " ");
+
+    i++;
+}
+
+Answer: 0 1 2
+Question 12
+int i;
+
+for (i = 0; i < 5; i++) {
+
+    if (i == 3) {
+        break;
+    }
+}
+
+System.out.println(i);
+
+Answer: 3
+Question 13
+int result = switch (2) {
+
+    case 1 -> 10;
+    case 2 -> 20;
+    default -> 0;
+};
+
+System.out.println(result);
+
+Answer: 20
+Question 14
+int count = 0;
+
+for (int i = 0; i < 4; i++) {
+
+    for (int j = i + 1; j < 4; j++) {
+
+        count++;
+    }
+}
+
+System.out.println(count);
+
+Answer: 6
+Question 15
+for (int i = 0; i < 3; i++);
+
+System.out.println("Hello");
+
+Answer: Hello is printed once.
+
+The semicolon creates an empty loop body. The print statement is outside the loop.
+Chapter 4 — Practical Exercises
+Beginner Level
+1. Check whether a number is positive, negative or zero.
+2. Check whether a number is even or odd.
+3. Find the largest of three numbers.
+4. Check whether a year is a leap year.
+5. Calculate a student's grade.
+6. Create a calculator using switch.
+7. Print the days of the week using switch.
+8. Print numbers from 1 to 100.
+9. Print all even and odd numbers from 1 to 100.
+10. Print the multiplication table of a given number.
+11. Calculate the sum of the first n natural numbers.
+12. Calculate the factorial of a non-negative number.
+Intermediate Level
+13. Count the digits in a number.
+14. Reverse an integer.
+15. Check whether a number is a palindrome.
+16. Check whether a number is prime.
+17. Print all prime numbers within a range.
+18. Check whether a number is an Armstrong number.
+19. Generate the Fibonacci series.
+20. Calculate the sum of digits.
+21. Find the greatest common divisor of two numbers.
+22. Find the smallest and largest elements in an array.
+23. Search for an element in an array.
+24. Reverse an array using the two-pointer technique.
+25. Count occurrences of an element.
+26. Find duplicate array elements using nested loops.
+Pattern Printing
+Pattern 1
+*
+* *
+* * *
+* * * *
+
+Pattern 2
+* * * *
+* * *
+* *
+*
+
+Pattern 3
+1
+1 2
+1 2 3
+1 2 3 4
+
+Pattern 4
+    *
+   ***
+  *****
+ *******
+
+Pattern 5
+1
+2 3
+4 5 6
+7 8 9 10
+
+Chapter 4 — LeetCode Practice
+Problem	Title	Main concept
+1	Two Sum	Nested loops, conditions
+7	Reverse Integer	While loop
+9	Palindrome Number	While loop
+26	Remove Duplicates	For loop, two pointers
+27	Remove Element	Loop, condition
+35	Search Insert Position	Conditions, binary search
+121	Best Time to Buy and Sell Stock	Loop, tracking values
+202	Happy Number	While loop
+344	Reverse String	Two pointers
+412	Fizz Buzz	If-else, for loop
+509	Fibonacci Number	Iteration
+704	Binary Search	While loop, conditions
+1295	Find Numbers with Even Number of Digits	Nested loops
+1480	Running Sum of 1D Array	For loop
+
+
+Chapter 4 — Learning Checklist
+- [ ] 4.1 if, else and nested if
+- [ ] 4.2 Switch statement
+- [ ] 4.3 Modern switch expressions
+- [ ] 4.4 for loop
+- [ ] 4.5 while loop
+- [ ] 4.6 do-while loop
+- [ ] 4.7 Enhanced for loop
+- [ ] 4.8 break, continue and return
+- [ ] Loop dry runs
+- [ ] Time complexity fundamentals
+- [ ] Interview questions
+- [ ] Pattern printing
+- [ ] Practical exercises
+- [ ] LeetCode problems
+Overall Core Java Learning Progress
+Assuming you complete all four chapters:
+Chapter	Topics	Cumulative topics
+01. Java Fundamentals	9	9
+02. Data Types and Variables	8	17
+03. Operators	9	26
+04. Control Flow Statements	8	34
+
+
+Metric	Progress
+Chapters completed	4 / 21
+Topics completed	34 / 224
+Chapters remaining	17
+Topics remaining	190
+Chapter completion	19.05%
+Topic completion	15.18%
+
+
+Important concepts to master before moving forward: nested loops, loop dry runs, switch expressions, short-circuit conditions, two-pointer iteration, time complexity, and the differences between break, continue and return.
