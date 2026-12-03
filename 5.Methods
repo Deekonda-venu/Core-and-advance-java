@@ -1,1 +1,206 @@
 
+Methods in Java
+A method is a named block of code that performs a task. In a restaurant ordering system, you might use one method to calculate a bill, another to validate an order, and another to display a receipt.
+5.1 Method declaration and invocation
+Declaring a method defines what it does. Invoking a method runs it.
+public class MethodDemo {
+    public static int add(int first, int second) {
+        return first + second;
+    }
+
+    public static void main(String[] args) {
+        int result = add(10, 20);
+        System.out.println(result); // 30
+    }
+}
+
+Part	Meaning
+public	The method can be accessed from other classes if its class is accessible.
+static	The method belongs to the class and can be called without creating an object.
+int	The method returns an int.
+add	The method name.
+int first, int second	The parameters declared by the method.
+return first + second;	The statement that sends the result back to the caller.
+add(10, 20)	The method call.
+
+
+The call appears inside the same class, so add(10, 20) is enough. From another class, you can write MethodDemo.add(10, 20).
+5.2 Parameters and arguments
+A parameter is a variable declared in the method. An argument is an expression supplied when you call the method. Java evaluates the argument and passes its value to the corresponding parameter.
+static void printOrder(String item, int quantity) {
+    System.out.println(quantity + " × " + item);
+}
+
+static void demo() {
+    int count = 2;
+    printOrder("Biryani", count);
+}
+
+In this example	Role
+String item, int quantity	Parameters
+"Biryani", count	Argument expressions
+"Biryani", 2	Values received by the parameters
+
+
+Arguments are matched by position. printOrder(2, "Biryani") fails to compile because the first parameter expects a String and the second expects an int.
+5.3 Return types
+The return type tells the caller what kind of value the method produces. A method can return a primitive, a reference such as a String or an array, or use void when it produces no return value.
+static int calculateTotal(int price, int quantity) {
+    return price * quantity;
+}
+
+static boolean qualifiesForDiscount(int total) {
+    return total >= 500;
+}
+
+static void printReceipt(int total) {
+    System.out.println("Total: ₹" + total);
+}
+
+You can store a returned value or pass it into another method.
+int total = calculateTotal(180, 3);
+boolean eligible = qualifiesForDiscount(total); // true
+printReceipt(total);                            // Total: ₹540
+
+A value-returning method cannot reach the end of its body without returning a compatible value. A path that throws an exception can end without returning a value. In a void method, a bare return; exits early.
+static void printQuantity(int quantity) {
+    if (quantity <= 0) {
+        return;
+    }
+    System.out.println(quantity);
+}
+
+5.4 Static and instance methods
+A static method belongs to the class. An instance method runs on a particular object and can access that object's fields.
+class Order {
+    private final int subtotal;
+
+    Order(int subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    int getSubtotal() {
+        return subtotal;
+    }
+
+    static int deliveryFee(int subtotal) {
+        return subtotal >= 500 ? 0 : 40;
+    }
+}
+
+Order first = new Order(300);
+Order second = new Order(600);
+
+System.out.println(first.getSubtotal());          // 300
+System.out.println(second.getSubtotal());         // 600
+System.out.println(Order.deliveryFee(300));       // 40
+
+Question	Static method	Instance method
+How do you typically call it?	Order.deliveryFee(300)	first.getSubtotal()
+Is this available?	No	Yes
+Can it directly access instance fields?	It needs an object reference.	Yes, on the current object.
+
+
+Interview question: Why does getSubtotal() need an object? Each Order has its own subtotal. The object before the dot tells Java which order's value to read.
+5.5 Method overloading
+Overloading means using the same method name with different parameter lists. Java can distinguish overloads by the number, types, or order of their parameters.
+static int add(int first, int second) {
+    return first + second;
+}
+
+static double add(double first, double second) {
+    return first + second;
+}
+
+static int add(int first, int second, int third) {
+    return first + second + third;
+}
+
+Call	Overload selected	Result
+add(2, 3)	add(int, int)	5
+add(2.5, 3.5)	add(double, double)	6.0
+add(2, 3, 4)	add(int, int, int)	9
+add(2, 3.5)	add(double, double)	5.5
+
+
+For add(2, 3.5), Java can widen 2 from int to double. The compiler chooses the overload at compile time.
+
+Changing only a parameter name or the return type cannot create an overload. For example, int getTotal() and double getTotal() cannot both be declared in the same class because they have the same name and parameter list.
+5.6 Pass by value
+Java always passes arguments by value. Each parameter receives a copy of the argument's value.
+Argument type	What gets copied?	What can the method change?
+Primitive, such as int	The primitive value	It can reassign its own parameter.
+Reference, such as int[]	The reference value	It can reassign its own parameter or modify the shared object if it is mutable.
+
+
+public class PassByValueDemo {
+    static void updateNumber(int number) {
+        number = 99;
+    }
+
+    static void updateArray(int[] numbers) {
+        numbers[0] = 99;
+        numbers = new int[] {7, 8};
+    }
+
+    public static void main(String[] args) {
+        int number = 10;
+        int[] values = {10, 20};
+
+        updateNumber(number);
+        updateArray(values);
+
+        System.out.println(number);    // 10
+        System.out.println(values[0]); // 99
+        System.out.println(values[1]); // 20
+    }
+}
+
+Inside updateArray, numbers initially refers to the same array as values. The line numbers[0] = 99 modifies that shared array. The line numbers = new int[] {7, 8} changes only the local parameter, so values still refers to the original array.
+
+Interview answer: “Java is always pass by value. For an object, the copied value is a reference. The method can use that reference to modify a mutable object, but reassigning the parameter does not change the caller's variable.”
+5.7 Recursion
+A recursive method calls itself. The base case stops the calls, and the recursive case moves the input toward that base case.
+static long factorial(int number) {
+    if (number < 0 || number > 20) {
+        throw new IllegalArgumentException("Enter a number from 0 to 20.");
+    }
+    if (number <= 1) {
+        return 1;
+    }
+    return number * factorial(number - 1);
+}
+
+Call	What happens
+factorial(4)	Waits for 4 * factorial(3)
+factorial(3)	Waits for 3 * factorial(2)
+factorial(2)	Waits for 2 * factorial(1)
+factorial(1)	Returns 1
+Calls finish in reverse order	factorial(2) returns 2, then factorial(3) returns 6, then factorial(4) returns 24.
+
+
+The example caps the input at 20 because 20! fits in a long and 21! exceeds its range. Each pending call takes stack space. A recursive method that makes too many nested calls can throw StackOverflowError, even if it has a base case.
+5.8 Variable arguments (varargs)
+Varargs let a method accept zero or more arguments for its final parameter. Use ... in the declaration. Inside the method, that parameter behaves like an array.
+static int sum(int... numbers) {
+    int total = 0;
+
+    for (int number : numbers) {
+        total += number;
+    }
+
+    return total;
+}
+
+System.out.println(sum());                     // 0
+System.out.println(sum(10));                   // 10
+System.out.println(sum(10, 20, 30));           // 60
+System.out.println(sum(new int[] {10, 20}));   // 30
+
+A method can declare one varargs parameter, and it must be last. For example, printPrices(String currency, int... prices) is valid. You cannot declare both sum(int...) and sum(int[]) in the same class because they have the same method signature.
+Practice
+1. Static method: Write calculateTotal(int price, int quantity). Check that calculateTotal(120, 3) returns 360.
+2. Overloading: Add calculateTotal(int price, int quantity, int deliveryFee). Check that calculateTotal(120, 3, 40) returns 400.
+3. Pass by value: In updateArray, move numbers = new int[] {7, 8}; before numbers[0] = 99;. Predict what values[0] prints, then run the code.
+4. Recursion: Write sumTo(int n) for nonnegative inputs. Use sumTo(0) == 0 as the base case and check that sumTo(5) returns 15.
+5. Varargs: Write countPositive(int... numbers). Check that countPositive(-2, 0, 4, 7) returns 2 and countPositive() returns 0.
