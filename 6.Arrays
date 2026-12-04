@@ -1,1 +1,309 @@
+Java Arrays — 6 Key Points
+1. An array stores multiple values of the same type in a fixed number of positions. Once created, its length stays the same. You can still change the values in those positions.
+2. You can create an array with initial values or specify its size.
+   int[] numbers = {10, 20, 30};
+   int[] scores = new int[3]; // Starts with {0, 0, 0}
+3. Array indexing starts at 0. Use .length to get the number of elements. For numbers, the valid indices are 0, 1, and 2. Accessing numbers[3] throws ArrayIndexOutOfBoundsException.
+4. Use an index to read or update an element. Access by index takes constant time, O(1).
+   System.out.println(numbers[0]); // 10
+   numbers[1] = 50;                // Now {10, 50, 30}
+5. Use a for loop when you need the index and an enhanced for loop when you only need the values.
+   for (int number : numbers) {
+       System.out.println(number); // Prints 10, 50, 30 on separate lines
+   }
+6. Java supports arrays of arrays. A two-dimensional array can have rows of different lengths. This is called a jagged array.
+   int[][] rows = {{10, 20}, {30, 40, 50}};
+   System.out.println(rows[1][2]); // 50
 
+An array stores a fixed number of elements of the same declared type. For example, an int[] can store the quantities of items in a restaurant order. 
+Each element has an index, starting at 0.
+
+
+6.1 One-dimensional arrays
+A one-dimensional array uses a single index to access each element.
+int[] quantities = {2, 1, 3, 4};
+
+System.out.println(quantities[0]);     // 2
+System.out.println(quantities[2]);     // 3
+System.out.println(quantities.length); // 4
+
+quantities[1] = 5;
+System.out.println(quantities[1]);     // 5
+
+Index	0	1	2	3
+Value after the update	2	5	3	4
+
+
+The last valid index of a nonempty array is array.length - 1. Accessing quantities[4] or quantities[-1] throws ArrayIndexOutOfBoundsException.
+
+Use a regular for loop when you need the index, especially when updating elements.
+for (int i = 0; i < quantities.length; i++) {
+    quantities[i] = quantities[i] * 2;
+}
+
+Use an enhanced for loop when you only need to read each value.
+for (int quantity : quantities) {
+    System.out.println(quantity); // Prints 4, 10, 6, and 8 on separate lines
+}
+
+length is a field, so write quantities.length. An empty array such as new int[0] has length 0 and has no valid index.
+6.2 Multidimensional arrays
+A two-dimensional array in Java is an array whose elements are references to other arrays. When all rows have the same length, you can work with it like a table.
+int[][] sales = {
+    {10, 20, 30},
+    {40, 50, 60}
+};
+
+System.out.println(sales[0][2]);  // 30
+System.out.println(sales[1][0]);  // 40
+System.out.println(sales.length); // 2 rows
+System.out.println(sales[0].length); // 3 elements in the first row
+
+In sales[1][0], sales[1] selects the second row, {40, 50, 60}. The next index, [0], selects 40 from that row.
+
+Use nested loops to visit each element.
+for (int row = 0; row < sales.length; row++) {
+    for (int column = 0; column < sales[row].length; column++) {
+        System.out.print(sales[row][column] + " ");
+    }
+    System.out.println();
+}
+
+10 20 30
+40 50 60
+
+You can also allocate a rectangular array with new int[2][3]. Java creates two rows of three integers, all initialized to 0.
+
+
+6.2 Multidimensional arrays
+A two-dimensional array in Java is an array whose elements are references to other arrays. When all rows have the same length, you can work with it like a table.
+int[][] sales = {
+    {10, 20, 30},
+    {40, 50, 60}
+};
+
+System.out.println(sales[0][2]);  // 30
+System.out.println(sales[1][0]);  // 40
+System.out.println(sales.length); // 2 rows
+System.out.println(sales[0].length); // 3 elements in the first row
+
+In sales[1][0], sales[1] selects the second row, {40, 50, 60}. The next index, [0], selects 40 from that row.
+
+Use nested loops to visit each element.
+for (int row = 0; row < sales.length; row++) {
+    for (int column = 0; column < sales[row].length; column++) {
+        System.out.print(sales[row][column] + " ");
+    }
+    System.out.println();
+}
+
+10 20 30
+40 50 60
+
+You can also allocate a rectangular array with new int[2][3]. Java creates two rows of three integers, all initialized to 0.
+6.3 Jagged arrays
+A jagged array is a multidimensional array whose rows can have different lengths. Imagine three orders containing two, four, and one menu item respectively.
+int[][] itemIds = new int[3][];
+
+itemIds[0] = new int[] {101, 102};
+itemIds[1] = new int[] {201, 202, 203, 204};
+itemIds[2] = new int[] {301};
+
+System.out.println(itemIds[1][2]);     // 203
+System.out.println(itemIds[0].length); // 2
+System.out.println(itemIds[1].length); // 4
+
+new int[3][] creates the outer array with three null row references. The three assignments create and attach the individual rows. Accessing a row element before assigning that row would throw NullPointerException.
+
+Use itemIds[row].length as the inner loop bound. Each row has its own length.
+6.4 Array memory allocation
+These two lines do different jobs.
+int[] numbers;        // Declares a variable that can hold an array reference
+numbers = new int[3]; // Creates an array object and assigns its reference
+
+new int[3] creates an array object with three elements. Java initializes each element automatically.
+Array type	Default element value
+byte[], short[], int[], long[]	0
+float[], double[]	0.0
+char[]	'\u0000'
+boolean[]	false
+String[], Order[], and other reference arrays	null
+
+
+For example, new Order[3] creates an array with three slots for Order references. You create each Order separately.
+
+An array is an object allocated on the JVM heap in the JVM memory model. A local array variable holds a reference to that object. If you assign that reference to another variable, both variables refer to the same array.
+int[] first = {10, 20, 30};
+int[] second = first;
+
+second[0] = 99;
+
+System.out.println(first[0]); // 99
+
+This also connects to pass by value from Chapter 05. If you pass first to a method, the method receives a copy of the reference. It can use that copy to update the shared array.
+
+The length stays fixed once an array is created. To get more slots, create a bigger array and copy the elements.
+6.5 Arrays utility class
+java.util.Arrays provides static methods for common array operations. Add import java.util.Arrays; at the top of your Java file.
+Method	What it does
+Arrays.toString(array)	Converts a one-dimensional array into readable text.
+Arrays.deepToString(array)	Prints nested array contents.
+Arrays.sort(array)	Sorts the original array in place.
+Arrays.binarySearch(array, key)	Searches a sorted array.
+Arrays.equals(first, second)	Compares element values in order for one-dimensional arrays such as int[].
+Arrays.deepEquals(first, second)	Compares nested array contents.
+Arrays.fill(array, value)	Sets every element to the given value.
+Arrays.copyOf(array, length)	Creates an array of the requested length and copies elements into it.
+
+
+int[] numbers = {30, 10, 20};
+
+System.out.println(Arrays.toString(numbers)); // [30, 10, 20]
+
+Arrays.sort(numbers);
+System.out.println(Arrays.toString(numbers)); // [10, 20, 30]
+
+int[] other = {10, 20, 30};
+System.out.println(numbers == other);           // false
+System.out.println(Arrays.equals(numbers, other)); // true
+
+== checks whether the two references point to the same array. Arrays.equals checks whether these two arrays have the same length and the same values in the same order.
+6.6 Searching and sorting
+Linear search
+Linear search checks elements one by one. It works on unsorted arrays and can return the first matching index.
+static int linearSearch(int[] numbers, int target) {
+    for (int i = 0; i < numbers.length; i++) {
+        if (numbers[i] == target) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+For {40, 10, 70, 20}, searching for 70 returns 2. Searching for 50 returns -1. The worst-case time complexity is O(n).
+Binary search
+Binary search works on a sorted array. At each step, it checks the middle element and uses the comparison to eliminate half of the remaining search range.
+static int binarySearch(int[] numbers, int target) {
+    int left = 0;
+    int right = numbers.length - 1;
+
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+
+        if (numbers[mid] == target) {
+            return mid;
+        }
+
+        if (numbers[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+For {10, 20, 30, 40, 50, 60, 70} and target 60:
+Step	left	right	mid	numbers[mid]	Action
+1	0	6	3	40	Set left = 4
+2	4	6	5	60	Return 5
+
+
+The worst-case time complexity is O(log n). Updating the boundary to mid + 1 or mid - 1 excludes the element you just checked and makes the search range shrink.
+Sorting and searching with Arrays
+int[] numbers = {40, 10, 30, 20};
+
+Arrays.sort(numbers);
+System.out.println(Arrays.toString(numbers));       // [10, 20, 30, 40]
+System.out.println(Arrays.binarySearch(numbers, 30)); // 2
+System.out.println(Arrays.binarySearch(numbers, 25)); // -3
+
+Your custom binarySearch above uses -1 for every missing value. The library method returns -(insertionPoint) - 1 when the key is absent. Here, 25 belongs at index 2, so the result is -3. If the key appears multiple times, the library method may return any matching index.
+6.7 Array copying
+Approach	Result
+int[] copy = original;	Both variables refer to the same array.
+original.clone()	Creates a separate array with the same length.
+Arrays.copyOf(original, length)	Creates a separate array, truncating or padding as needed.
+Arrays.copyOfRange(original, from, to)	Copies a range into a new array. from is inclusive and to is exclusive.
+System.arraycopy(...)	Copies into an existing destination array.
+
+
+int[] original = {10, 20, 30};
+
+int[] copy = Arrays.copyOf(original, original.length);
+copy[0] = 99;
+
+System.out.println(Arrays.toString(original)); // [10, 20, 30]
+System.out.println(Arrays.toString(copy));     // [99, 20, 30]
+
+int[] bigger = Arrays.copyOf(original, 5);
+System.out.println(Arrays.toString(bigger));   // [10, 20, 30, 0, 0]
+
+int[] slice = Arrays.copyOfRange(original, 1, 3);
+System.out.println(Arrays.toString(slice));    // [20, 30]
+
+With a two-dimensional array, copying the outer array gives you a shallow copy. The two outer arrays still share their row arrays. To copy a fully initialized int[][] independently, copy each row too.
+int[][] original = {{1, 2}, {3, 4}};
+int[][] copy = new int[original.length][];
+
+for (int row = 0; row < original.length; row++) {
+    copy[row] = original[row].clone();
+}
+
+copy[0][0] = 99;
+System.out.println(original[0][0]); // 1
+
+6.8 Common array programs
+1. Find the sum
+static long sum(int[] numbers) {
+    long total = 0;
+
+    for (int number : numbers) {
+        total += number;
+    }
+
+    return total;
+}
+
+sum(new int[] {10, 20, 30}) returns 60. An empty array returns 0. Using long lets the sum exceed the int range.
+2. Find the maximum
+static int findMax(int[] numbers) {
+    if (numbers.length == 0) {
+        throw new IllegalArgumentException("The array must contain at least one number.");
+    }
+
+    int max = numbers[0];
+
+    for (int i = 1; i < numbers.length; i++) {
+        if (numbers[i] > max) {
+            max = numbers[i];
+        }
+    }
+
+    return max;
+}
+
+Initialize max with the first element so the method works for arrays containing only negative numbers. For {-7, -2, -10}, the maximum is -2.
+3. Reverse an array in place
+static void reverse(int[] numbers) {
+    int left = 0;
+    int right = numbers.length - 1;
+
+    while (left < right) {
+        int temporary = numbers[left];
+        numbers[left] = numbers[right];
+        numbers[right] = temporary;
+
+        left++;
+        right--;
+    }
+}
+
+For {10, 20, 30, 40, 50}, the first swap puts 50 and 10 in place. The second swap puts 40 and 20 in place. The pointers then meet at 30, and the loop stops. This is the two-pointer pattern. It takes O(n) time and O(1) extra space.
+Practice
+1. Write countOccurrences(int[] numbers, int target). For {2, 4, 2, 7, 2} and target 2, return 3.
+2. Write findSecondLargestDistinct(int[] numbers). For {10, 40, 40, 30}, return 30. Decide how the method should handle {40, 40}.
+3. Write isSorted(int[] numbers) to check whether the values are in nondecreasing order. {1, 2, 2, 4} should return true.
+4. Revisit your maxVowels problem. Both arrays and strings support indexed access, so the same sliding window pattern works for finding the maximum sum of k consecutive array elements. For {2, 1, 5, 1, 3, 2} and k = 3, the answer is 9 from {5, 1, 3}.
