@@ -412,3 +412,145 @@ public final class OrderSummary {
 }
 
 Changes to the caller’s original list leave OrderSummary unchanged, and the getter prevents callers from adding or removing elements. List.copyOf() is shallow. If the list holds mutable OrderItem objects, convert them to immutable snapshots or defensively copy the elements on input and output.
+
+
+
+4. Collections and Generics — Interview Answers
+36. ★ What is the difference between List, Set, and Map?
+Type	What it stores	Practical use case
+List<E>	An ordered sequence with indexed access. Duplicates are allowed.	List<OrderItem> to display items in the order they were added.
+Set<E>	Unique elements. Iteration order depends on the implementation.	Set<Long> to collect distinct restaurant IDs.
+Map<K, V>	Key-value pairs with unique keys. Values may repeat.	Map<Long, Order> to look up an order by its ID.
+
+
+List and Set extend Collection. Map is a separate interface.
+37. ★ How do ArrayList and LinkedList differ?
+Operation	ArrayList	LinkedList
+Get by index	O(1)	O(n) worst case. Traverses from the nearer end.
+Append at the end	Amortized O(1). A resize costs O(n).	O(1). Links a new node at the tail.
+Insert in the middle using an index	O(n). Shifts later elements.	O(n) to find the position, then O(1) to link the node.
+Insert in the middle with a ListIterator already positioned	O(n). Shifts later elements.	O(1). The iterator already has the position.
+
+
+The interview distinction is what “known position” means. Knowing an integer index still requires traversal in a LinkedList. Having a ListIterator already there avoids that traversal.
+38. What is the difference between ArrayList size and capacity?
+- Size is the number of elements currently in the list. size() reports it.
+- Capacity is the number of slots in the backing array before another allocation is needed.
+new ArrayList<String>(100) creates an empty list with room for 100 elements. When an addition exceeds capacity, the list allocates a larger array and copies its existing elements. This is why appending is amortized O(1) across many additions, even though an individual resize costs O(n).
+39. When would you use a Queue or a Deque?
+Use a Queue to hold elements for processing. FIFO is common, as with orders waiting for a kitchen worker. Some queues use a different ordering, such as PriorityQueue.
+
+Use a Deque when you need to add or remove elements at either end. ArrayDeque supports both FIFO and LIFO:
+Use ArrayDeque as a	Add	Remove	Next element
+FIFO queue	offerLast(e)	pollFirst()	Oldest
+LIFO stack	push(e)	pop()	Newest
+
+
+pollFirst() returns null when empty. pop() throws NoSuchElementException when empty.
+40. What are the differences among HashSet, LinkedHashSet, and TreeSet?
+Implementation	Iteration order	Typical add and contains	Choose it when
+HashSet	Unspecified	Expected O(1) with well-distributed hashes	You need uniqueness and fast membership checks.
+LinkedHashSet	Insertion order	Expected O(1) with well-distributed hashes	You want to remove duplicates while preserving first-seen order.
+TreeSet	Sorted by natural order or a comparator	O(log n)	You need sorted unique values or range operations.
+
+
+A TreeSet treats two elements as duplicates when their comparison returns 0. For example, a comparator that only checks order amount can make two different orders with the same amount count as one element.
+41. How does HashSet determine whether an element is a duplicate?
+HashSet stores its elements as keys in a backing HashMap. It uses the element’s hashCode() to locate a bucket and then checks identity or equals() to find a matching element. If the element is already present, add() returns false and the size stays the same.
+
+Two unequal objects can share a hash code and still both be stored. If you override equals() for a custom element type, override hashCode() as well so equal elements have equal hashes.
+42. ★ How does HashMap work internally during put() and get()?
+HashMap stores entries in an array of buckets. OpenJDK spreads the bits of the key’s hashCode() and uses (capacity - 1) & hash to select a bucket. GitHub
+Operation	What happens
+put(key, value)	Finds the bucket and checks for a matching key. If it finds one, it replaces the value. Otherwise, it adds a new entry and may resize the table.
+get(key)	Finds the same bucket and looks for a key with a matching hash and matching identity or equals(). It returns the associated value, or null if no mapping exists.
+
+
+Both are expected O(1) with well-distributed hashes. Since HashMap allows null values, use containsKey() when you need to distinguish a missing key from a key explicitly mapped to null.
+43. How does HashMap handle collisions? When can a bucket become a tree?
+A bucket collision happens when different keys land in the same bucket. OpenJDK initially keeps colliding entries in a linked list. An overcrowded bucket can convert to a red-black tree. GitHub
+
+In OpenJDK 17, TREEIFY_THRESHOLD is 8 and MIN_TREEIFY_CAPACITY is 64. On the ordinary put() path, adding a new entry to a list bucket that already has 8 entries triggers a treeification attempt. If the table capacity is below 64, the map resizes instead. These thresholds are implementation details. GitHub
+44. What are capacity and load factor in a HashMap, and what triggers a resize?
+- Capacity is the number of buckets in the table.
+- Load factor is used to calculate the resize threshold. The default is 0.75.
+- The usual resize threshold is capacity × loadFactor. Adding a new mapping that takes the size above that threshold triggers growth.
+With capacity 16 and load factor 0.75, the threshold is 12, so the 13th distinct mapping triggers the usual resize to 32 buckets. Updating an existing key’s value leaves the size unchanged. A crowded bucket can also trigger a resize below the usual threshold, as described in question 43. GitHub
+45. When would you choose HashMap, LinkedHashMap, or TreeMap?
+Implementation	Key iteration order	Example
+HashMap	Unspecified	Look up an order by ID.
+LinkedHashMap	Insertion order by default. Can be configured for access order.	Preserve the order in which menu items were added, or track recently accessed entries.
+TreeMap	Sorted by natural order or a comparator.	Keep delivery slots sorted by time and find all slots within a time range.
+
+
+TreeMap provides O(log n) lookup and insertion. HashMap and LinkedHashMap provide expected O(1) lookup and insertion with well-distributed hashes.
+46. ★ How do HashMap and ConcurrentHashMap differ?
+Feature	HashMap	ConcurrentHashMap
+Thread safety	Requires external coordination when threads share it and at least one structurally modifies it.	Supports concurrent reads and updates.
+null keys	Allows one.	Disallows them.
+null values	Allows them.	Disallows them.
+Iteration during updates	Iterators are fail-fast on a best-effort basis.	Iterators are weakly consistent and may reflect some updates made during iteration.
+
+
+Use an atomic map operation for a concurrent read-modify-write. For example, counts.merge(status, 1, Integer::sum) on a ConcurrentHashMap increments a count without a separate get() followed by put().
+47. ★ What is the difference between Comparable and Comparator?
+- Comparable<T> defines the class’s natural ordering through compareTo(T other).
+- Comparator<T> defines an ordering separately through compare(T first, T second). You can define multiple orderings for the same class.
+To sort orders by amount and use ID as the tie-breaker, assuming getAmount() returns a BigDecimal and getId() returns a long:
+orders.sort(
+    Comparator.comparing(Order::getAmount)
+              .thenComparingLong(Order::getId)
+);
+
+Both fields sort in ascending order. The ID comparison runs only when the amounts compare as equal.
+48. How can modifying a collection during iteration cause ConcurrentModificationException?
+An enhanced for loop over an ArrayList uses an iterator. If you structurally modify the list directly, for example by calling orders.remove(order), the iterator may detect the change and throw ConcurrentModificationException. This can happen in a single thread.
+
+Remove through the iterator during traversal:
+Iterator<Order> iterator = orders.iterator();
+
+while (iterator.hasNext()) {
+    Order order = iterator.next();
+    if (order.isCancelled()) {
+        iterator.remove();
+    }
+}
+
+For a mutable list that supports removal, orders.removeIf(Order::isCancelled) is simpler when you only need to filter out matching elements. Fail-fast detection is best-effort, so do not rely on the exception to enforce correctness.
+49. How do Arrays.asList(), List.of(), and new ArrayList<>() differ?
+Creation method	Replace with set()	Add or remove elements	Accepts null
+Arrays.asList(...)	Yes	No. The list is fixed-size.	Yes
+List.of(...)	No	No. The list is unmodifiable.	No
+new ArrayList<>()	Yes, at an existing index	Yes	Yes
+
+
+Arrays.asList(array) is backed by the supplied array, so replacing an element through the list also changes the array. Use new ArrayList<>(Arrays.asList(array)) to get a resizable list with independent storage for its element references.
+50. Why can’t you assign List<Integer> to List<Number>?
+Java generics are invariant. If Java allowed the assignment, you could add a Double through the List<Number> reference into a list declared to hold only Integer values.
+
+To accept lists of different numeric types and read values as Number, use an upper-bounded wildcard:
+static void printNumbers(List<? extends Number> numbers) {
+    for (Number number : numbers) {
+        System.out.println(number);
+    }
+}
+
+This accepts List<Integer>, List<Double>, and List<Number>.
+51. What is the difference between ? extends T and ? super T?
+Type	What it accepts	What you can do
+List<? extends Number>	A list of Number or some subtype, such as Integer.	Read elements as Number. You cannot safely add a non-null number because the exact element type is unknown.
+List<? super Integer>	A list of Integer or some supertype, such as Number or Object.	Add Integer values. When reading, the guaranteed type is Object.
+
+
+Remember PECS, short for Producer Extends, Consumer Super. A source that supplies numbers uses extends. A destination that receives integers uses super.
+52. What is type erasure? Why can you check instanceof List<?> but not instanceof List<String>?
+Type erasure means Java checks most generic type constraints at compile time and erases type parameters to their bounds in the compiled code. A list object generally carries no runtime element-type argument that distinguishes an ArrayList<String> from an ArrayList<Integer>.
+Object value = List.of("Java", "Spring");
+
+if (value instanceof List<?> items) {
+    System.out.println(items.size()); // 2
+}
+
+// value instanceof List<String>  // Compile-time error for this Object reference
+
+List<?> asks whether the object implements List, regardless of element type. A check from Object to List<String> would require runtime information about the type argument that the list object does not provide.
