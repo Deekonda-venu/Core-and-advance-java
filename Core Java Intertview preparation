@@ -199,3 +199,136 @@ java.util.List<String> topics = java.util.List.of("Arrays", "Methods");
 System.out.println(numbers.length); // 3
 System.out.println(name.length());  // 4
 System.out.println(topics.size());  // 2
+
+
+
+
+3. Object-Oriented Programming — Interview Answers
+21. What is the difference between a class, an object, and a reference variable?
+Order order = new Order();
+- Class — Order defines a type and describes the state and behavior its objects can have.
+- Object — new Order() creates an instance of that class.
+- Reference variable — order holds a reference to the object. Multiple variables can refer to the same object, and a reference variable can also hold null.
+22. What is a constructor, and when does the compiler provide a default constructor?
+A constructor initializes a new object. It has the same name as the class and has no return type.
+
+The compiler provides a default no-argument constructor only when the class declares zero constructors. If you declare Order(int subtotal), Java will only let you call new Order() if you also declare a no-argument constructor. A no-argument constructor you write yourself is an explicit no-argument constructor.
+23. How do this() and super() work in a constructor?
+- this(...) calls another constructor in the same class.
+- super(...) calls a constructor in the direct superclass.
+class Animal {
+    Animal(String name) {
+        System.out.println(name);
+    }
+}
+
+class Dog extends Animal {
+    Dog() {
+        this("Buddy");
+    }
+
+    Dog(String name) {
+        super(name);
+    }
+}
+Calling new Dog() runs Dog(), which delegates to Dog(String), which calls Animal(String). In Java 17, an explicit this(...) or super(...) call must be the first statement. When you omit both, the compiler inserts super(). Compilation fails if that superclass constructor is unavailable or inaccessible.
+24. What is encapsulation? How would you prevent an Order from having a negative subtotal?
+Encapsulation controls access to an object’s state so the class can enforce its own rules. Make the subtotal private and validate it when the object is created. If the subtotal should stay fixed after creation, make it final.
+class Order {
+    private final int subtotal;
+
+    Order(int subtotal) {
+        if (subtotal < 0) {
+            throw new IllegalArgumentException("Subtotal must be non-negative");
+        }
+        this.subtotal = subtotal;
+    }
+
+    public int getSubtotal() {
+        return subtotal;
+    }
+}
+new Order(-100) throws an exception before the caller receives an Order. If the design allows subtotal updates, validate every update through a controlled method.
+25. What is inheritance, and how does it differ from composition?
+Concept	Relationship	Example
+Inheritance	Is-a. A subclass extends a superclass and can specialize its behavior.	Dog extends Animal. A Dog can be used wherever an Animal is expected.
+Composition	Has-a. An object contains another object and can delegate work to it.	An OrderService holds a PaymentProcessor and calls it to process payments.
+Inheritance models a subtype. Composition builds behavior by combining objects.
+26. What is the difference between method overloading and method overriding?
+Aspect	Overloading	Overriding
+What it means	Multiple methods share a name and have different parameter lists.	A subclass supplies its own implementation of an inherited instance method.
+How Java chooses	The compiler selects a signature using the compile-time types and number of arguments.	At runtime, Java selects the implementation for the actual object.
+Example	pay(int amount) and pay(int amount, String currency)	CardPayment overrides pay(int amount) from its superclass.
+Use @Override so the compiler checks that your method actually overrides an inherited method.
+27. Given Animal animal = new Dog();, which speak() method runs?
+If Animal declares speak() and Dog overrides it, animal.speak() runs Dog.speak().
+Animal animal = new Dog();
+animal.speak(); // Calls Dog.speak()
+The compiler uses the declared reference type, Animal, to check that the call is valid. At runtime, Java uses the actual object type, Dog, to select the overridden implementation. This is dynamic dispatch.
+28. What rules apply when overriding a method’s return type, access level, and checked exceptions?
+Aspect	Rule	Example
+Return type	Keep the same return type or, for reference types, return a subtype. This is called a covariant return type.	Number → Integer
+Access level	Keep the same access level or make it more accessible.	protected → public
+Checked exceptions	You can declare the same checked exceptions, their subtypes, or fewer. You cannot add a broader or unrelated checked exception.	IOException → FileNotFoundException
+For primitive return types and void, the return type must match exactly. The checked-exception restriction does not apply to unchecked exceptions such as IllegalArgumentException.
+29. Can static, private, or final methods be overridden?
+- Static methods are resolved using the compile-time type or class name. A subclass can declare a matching static method to hide an accessible superclass static method, provided the superclass method is not final.
+- Private methods are not inherited. A subclass can declare a method with the same signature, and it is a separate method.
+- Final methods cannot be overridden. A final static method also cannot be hidden.
+If both Animal and Dog declare an accessible static category() method, Animal.category() calls the superclass method and Dog.category() calls the subclass method. Even animal.category() selects Animal.category() when animal is declared as Animal. Calling static methods through the class name makes that behavior clear.
+30. What is abstraction? Give a practical payment-service example.
+Abstraction exposes an operation through a contract and keeps implementation details behind it. For example, an order service can ask a PaymentProcessor to charge a customer.
+interface PaymentProcessor {
+    PaymentResult charge(PaymentRequest request);
+}
+A CardPaymentProcessor can call a card provider, while a UpiPaymentProcessor can initiate a UPI payment. The order service calls charge() through the interface. Each implementation handles its provider-specific requests and maps the response to a PaymentResult.
+31. When would you choose an interface over an abstract class?
+Choose	When
+Interface	Different classes need to follow the same contract. A class can implement multiple interfaces.
+Abstract class	Related subclasses need shared instance fields, constructor logic, or common implementation. A class can extend only one superclass.
+Use PaymentProcessor as an interface so card and UPI processors can implement the same contract. An abstract BasePaymentProcessor can be useful if a subset of processors needs the same constructor-initialized configuration and processing steps. Interfaces can provide behavior through default methods. Abstract classes can also store per-instance state.
+32. How does Java resolve a conflict when two interfaces provide the same default method?
+For inherited methods with the same signature, Java follows these rules.
+1. An inherited concrete class method takes precedence over an interface default.
+2. A default from a more specific interface takes precedence over a default from its parent interface.
+3. If two unrelated interfaces supply the same default and neither takes precedence, the implementing class must override it.
+interface EmailNotifier {
+    default String channel() {
+        return "email";
+    }
+}
+
+interface SmsNotifier {
+    default String channel() {
+        return "sms";
+    }
+}
+
+class OrderNotifier implements EmailNotifier, SmsNotifier {
+    @Override
+    public String channel() {
+        return EmailNotifier.super.channel();
+    }
+}
+OrderNotifier resolves the conflict explicitly by calling the email interface’s default implementation.
+33. What is the difference between association, aggregation, and composition?
+Relationship	Meaning	Example
+Association	Two objects are related or interact.	A Customer places an Order.
+Aggregation	A whole groups parts that can exist independently.	A Menu groups MenuItem objects that can also appear on another menu.
+Composition	A whole owns parts whose lifecycle is tied to it in the domain model.	An Order owns its OrderLine objects. Each line belongs to that order.
+These are design relationships. Java references alone do not enforce ownership or lifecycle rules.
+34. What is the difference between public, protected, package-private, and private access?
+Modifier	Where a class member is accessible
+public	Wherever the declaring class is accessible.
+protected	Within the same package and from subclasses in other packages, subject to subclass access rules.
+Package-private	Within the same package. You declare it by omitting the access modifier.
+private	Within the declaring class and other classes nested within the same enclosing top-level class.
+A common protected follow-up is cross-package access. Inside a Dog subclass in another package, you can access an inherited protected instance field through this or a Dog reference. You cannot access it through an arbitrary Animal reference.
+35. How does final behave on a variable, a method, and a class?
+Applied to	Effect
+Variable	It can be assigned only once. For a reference variable, the reference is fixed, and the object may still be mutable.
+Method	A subclass cannot override a final instance method or hide a final static method.
+Class	No class can extend it. String is an example.
+final StringBuilder text = new StringBuilder("Order");
+text.append(" placed");                  // Allowed. Changes the object.
+// text = new StringBuilder("Payment");  // Compile-time error. Reassigns text.
