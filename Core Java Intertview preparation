@@ -1,1 +1,80 @@
+Java Fundamentals — 10 Interview Questions and Answers
+1. What are the main features of Java?
+- Platform independence — Java compiles to bytecode that can run on any platform with a compatible JVM.
+- Object-oriented programming — Java supports encapsulation, inheritance, polymorphism, and abstraction.
+- Automatic memory management — The garbage collector reclaims memory occupied by objects that are no longer reachable.
+- Strong static typing — The compiler checks types and catches many errors before the program runs.
+- Multithreading — Java lets programs perform multiple tasks concurrently.
+- Standard library — Java provides built-in APIs for collections, file handling, networking, and concurrency.
+2. How does Java achieve platform independence?
+The Java compiler (javac) converts source code into bytecode, which is stored in .class files. Each operating system and CPU architecture needs a compatible JVM implementation that can execute that bytecode.
 
+For example, you can compile Hello.java on Windows and run the resulting Hello.class on Linux, provided the Linux JVM supports that class file version.
+3. What is the difference between the JDK, JRE, and JVM?
+Term	Full form	What it does
+JDK	Java Development Kit	Provides the Java runtime and development tools such as javac for compilation and jdb for debugging.
+JRE	Java Runtime Environment	Provides the JVM and libraries needed to run Java applications.
+JVM	Java Virtual Machine	Loads, verifies, and executes Java bytecode. It also manages memory and garbage collection.
+
+
+Quick recall: Use the JDK to build and run Java programs. The JRE provides the runtime environment. The JVM executes the bytecode.
+4. How does a .java source file become a running program?
+1. Write the program in Hello.java.
+2. Run javac Hello.java. The compiler generates Hello.class containing bytecode.
+3. Run java Hello. The Java launcher starts the JVM and supplies the class name.
+4. The JVM loads, verifies, and initializes the class, then invokes its main method.
+javac Hello.java
+java Hello
+
+5. What is the difference between Java source code, bytecode, and native machine code?
+Form	What it contains	Who uses it
+Source code	Java statements such as int total = 500;	Developers write it and javac compiles it.
+Bytecode	Instructions for the JVM, stored in .class files	The JVM interprets or compiles it at runtime.
+Native machine code	Instructions for a specific CPU architecture, such as x86-64 or ARM64	The CPU executes it directly.
+
+
+6. How do the JVM interpreter and JIT compiler work together?
+In a JVM such as HotSpot, the interpreter can start running bytecode immediately. As the program runs, the JVM tracks which methods and loops execute frequently. The Just-In-Time (JIT) compiler can compile that frequently executed code into optimized native machine code, which the CPU then runs directly.
+
+For example, if your application calls calculateTotal() thousands of times, the JVM may compile it so later calls can use the compiled code.
+7. What does each part of public static void main(String[] args) mean?
+Part	Meaning
+public	Makes the method accessible from outside the class.
+static	Lets Java call it without creating an object of the class.
+void	The method returns no value.
+main	The entry-point method name in this conventional signature.
+String[] args	Holds the command-line arguments as strings. args is the parameter name and can be changed.
+
+
+For java Hello Venu 25, args[0] is "Venu" and args[1] is "25". Even a numeric argument arrives as a string.
+8. What is the difference between primitive types and reference types?
+A primitive variable holds the value itself. Java has eight primitive types: byte, short, int, long, float, double, char, and boolean.
+
+A reference variable holds a reference to an object, such as a String or an array, or it holds null.
+int quantity = 2;         // Holds the primitive value 2
+String customer = "Venu"; // Holds a reference to a String object
+String address = null;    // Refers to no object
+
+9. Why is Java commonly described as a language that is not purely object-oriented?
+Java supports primitive values, such as 10, 'A', and true, alongside objects. A primitive value such as 10 has type int. Its wrapper counterpart, Integer, is a class.
+int quantity = 10;         // Primitive value
+Integer boxedQuantity = quantity; // Autoboxing to an Integer reference
+
+10. What is the difference between local, instance, and static variables?
+Type	Where it is declared	How it behaves	Initialization
+Local	Inside a method, constructor, or block	Its scope is limited to where it is declared.	You must assign a value before reading it.
+Instance	In a class, without static	Each object has its own copy.	Gets a default value if you omit an initializer.
+Static	In a class, with static	Belongs to the class and is shared by its instances.	Gets a default value if you omit an initializer.
+
+
+class Order {
+    int subtotal;                // Instance field, defaults to 0
+    static int deliveryFee = 40;  // Static field, shared by orders
+
+    int calculateTotal() {
+        int total = subtotal + deliveryFee; // Local variable
+        return total;
+    }
+}
+
+Two Order objects can have different subtotal values. Both use the same Order.deliveryFee, and total exists within each call to calculateTotal().
