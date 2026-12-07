@@ -332,3 +332,83 @@ Class	No class can extend it. String is an example.
 final StringBuilder text = new StringBuilder("Order");
 text.append(" placed");                  // Allowed. Changes the object.
 // text = new StringBuilder("Payment");  // Compile-time error. Reassigns text.
+
+
+
+4. Strings and Object Equality — Interview Answers
+36. Why is String immutable, and what benefits does immutability provide?
+A String is immutable because its character content is fixed after construction. Methods such as replace() return a string with the requested content and leave the original unchanged.
+String language = "java";
+String updated = language.replace('j', 'J');
+
+System.out.println(language); // java
+System.out.println(updated);  // Java
+
+Immutability lets Java safely share pooled strings across callers and threads. It also keeps a string’s equality and hash code stable, which makes String a good choice for HashMap keys and allows its hash code to be cached.
+37. What is the Java string pool? How do "java" and new String("java") differ?
+The string pool lets Java reuse a canonical String object for a given value. String literals are interned automatically. new String("java") creates a distinct String object with the same content as the literal.
+String a = "java";
+String b = "java";
+String c = new String("java");
+
+System.out.println(a == b);         // true
+System.out.println(a == c);         // false
+System.out.println(a.equals(c));    // true
+System.out.println(a == c.intern()); // true
+
+intern() returns the canonical reference for the string’s content.
+38. What is the difference between == and equals() for objects?
+Comparison	What it checks
+a == b	Whether the two references point to the same object or are both null.
+a.equals(b)	Whether the objects are equal according to the class’s implementation. String.equals(), for example, compares content.
+
+
+If either reference might be null, Objects.equals(a, b) provides a null-safe comparison.
+39. How does Object.equals() behave by default, and when should you override it?
+The default implementation uses object identity. For a non-null a, a.equals(b) behaves like a == b when the class inherits Object.equals().
+
+Override equals() when distinct instances should count as equal based on their values. For example, two Address objects could be equal when their street, city, and postal code match. Override hashCode() at the same time using the fields that define equality.
+40. What is the contract between equals() and hashCode()?
+- If a.equals(b) is true, a.hashCode() must equal b.hashCode().
+- Unequal objects may have the same hash code. This is called a hash collision.
+- An object’s hash code must stay consistent during a program run as long as the information used for equality stays unchanged.
+The equals() contract also requires reflexivity, symmetry, transitivity, and consistency. For any non-null a, a.equals(null) must return false.
+41. Can two unequal objects have the same hash code? How does HashMap distinguish them?
+Yes. For example, "FB" and "Ea" both have a String hash code of 2236, but "FB".equals("Ea") returns false.
+
+HashMap uses the key’s hash to locate the bucket. Within that bucket, it checks the stored hash and uses reference identity or equals() to identify the matching key. Both strings can therefore be stored as separate keys in the same map.
+42. What can go wrong if a key changes after insertion into a HashMap?
+If a modified field changes the key’s hash code, get(), containsKey(), or remove() can fail even when you pass the same object. The map stored the entry using the original hash, while the lookup uses the current hash.
+
+For example, if OrderKey uses orderId in equals() and hashCode(), inserting the key with ID 101 and then changing it to 202 can make the entry unreachable through normal lookup. Use immutable keys or base equality and hashing on fields that stay fixed while the key is in the map.
+43. What is the difference between String, StringBuilder, and StringBuffer?
+Type	Mutable?	Typical use
+String	No	Fixed text or text shared across threads.
+StringBuilder	Yes	Building text in a single thread. Its methods are unsynchronized.
+StringBuffer	Yes	A shared mutable buffer with synchronized operations. A sequence of operations may still need coordination.
+
+
+Use StringBuilder for repeated appends in a loop. It updates a mutable buffer and produces a String when you call toString().
+StringBuilder summary = new StringBuilder();
+for (String item : items) {
+    summary.append(item).append('\n');
+}
+String result = summary.toString();
+
+44. How would you design an immutable class that contains a mutable List?
+Make the class final, keep the list field private final, and create an unmodifiable snapshot in the constructor. If the elements are immutable, you can safely return that snapshot from the getter.
+import java.util.List;
+
+public final class OrderSummary {
+    private final List<String> items;
+
+    public OrderSummary(List<String> items) {
+        this.items = List.copyOf(items);
+    }
+
+    public List<String> getItems() {
+        return items;
+    }
+}
+
+Changes to the caller’s original list leave OrderSummary unchanged, and the getter prevents callers from adding or removing elements. List.copyOf() is shallow. If the list holds mutable OrderItem objects, convert them to immutable snapshots or defensively copy the elements on input and output.
